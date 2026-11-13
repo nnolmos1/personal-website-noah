@@ -225,7 +225,7 @@ body {
 }
 
 .education-logo svg {
-   width: 60%;
+   width: 90%;
    height: auto;
    display: block;
    margin: 0 auto;
@@ -238,11 +238,10 @@ body {
    align-items: center;
    gap: 2rem;
    padding-left: 1rem;
-   border-left: 2px solid rgba(241, 245, 249, 0.25);
 }
 
 .education-logo {
-   width: 180px;
+   width: 190px;
    flex-shrink: 0;
 }
 
@@ -563,7 +562,7 @@ body {
    color: #94a3b8;
    border: 1.75px solid rgba(241, 245, 249, 0.25);
    padding: 0.6em 1.2em;
-   border-radius: 10px;
+   border-radius: 6px;
 }
 
 .project-link {
