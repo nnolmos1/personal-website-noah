@@ -29,7 +29,7 @@ export default function Projects() {
                     title="Erie House Website"
                     description="Website redesign project for a Chicago nonprofit organization."
                     image={noImg}
-                    tags={["Product Design", "UX Research", "Product Design"]}
+                    tags={["Product Design", "UX Research", ]}
                     link="#"
                 />
 
@@ -44,7 +44,7 @@ export default function Projects() {
 
                 <ProjectCard
                     title="InsureLit"
-                    description="Health & Insurance Literacy app designed to help users navigate the complexities of healthcare."
+                    description="Health & insurance literacy app prototype designed to help users navigate the complexities of healthcare."
                     image={insurelitImg}
                     tags={["Figma", "UI/UX", "Frontend"]}
                     link="#"

@@ -1,4 +1,7 @@
 import { HiBuildingLibrary } from "react-icons/hi2";
+import { IoIosBuild } from "react-icons/io";
+import { MdDesignServices } from "react-icons/md";
+import { RiSpaceShip2Fill } from "react-icons/ri";
 
 export default function About() {
     return (
@@ -61,45 +64,55 @@ export default function About() {
             <div className="skills-grid">
 
                 <div className="skill-card">
-                    <h4>DEVELOPMENT_ </h4>
+                    <IoIosBuild className="skill-icon" />
+                    <div className="skill-content">
+                        <h4>DEVELOPMENT_ </h4>
 
-                    <div className="skill-tags">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                        <span>React</span>
-                        <span>C++</span>
-                        <span>SwiftUI</span>
-                        <span>Frontend Development</span>
-                        <span>Git/GitHub</span>
+                        <div className="skill-tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                            <span>React</span>
+                            <span>C++</span>
+                            <span>SwiftUI</span>
+                            <span>Frontend Development</span>
+                            <span>Git/GitHub</span>
+                        </div>
                     </div>
                 </div>
 
                 <div className="skill-card">
-                    <h4>DESIGN_</h4>
+                    <MdDesignServices className="skill-icon" />
+                    <div className="skill-content">
+                        <h4>DESIGN_</h4>
 
-                    <div className="skill-tags">
-                        <span>Figma</span>
-                        <span>UI/UX</span>
-                        <span>User Interface Design</span>
-                        <span>Web Design</span>
-                        <span>Adobe Photoshop</span>
-                        <span>Adobe Illustrator</span>
-                        <span>Photography</span>
-                        <span>Color Theory</span>
+                        <div className="skill-tags">
+                            <span>Figma</span>
+                            <span>UI/UX</span>
+                            <span>User Interface Design</span>
+                            <span>Web Design</span>
+                            <span>Adobe Photoshop</span>
+                            <span>Adobe Illustrator</span>
+                            <span>Photography</span>
+                            <span>Color Theory</span>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <div className="skill-card exploring-card">
-                <h4>CURRENTLY EXPLORING_</h4>
+                <RiSpaceShip2Fill className="skill-icon" />
 
-                <div className="skill-tags">
-                <span>Advanced React</span>
-                <span>p5.js</span>
-                <span>Typography</span>
-                <span>C/C++</span>
-                <span>AI Tools</span>
+                <div className="skill-content">
+                    <h4>CURRENTLY EXPLORING_</h4>
+
+                    <div className="skill-tags">
+                        <span>Advanced React</span>
+                        <span>p5.js</span>
+                        <span>Typography</span>
+                        <span>C/C++</span>
+                        <span>AI Tools</span>
+                    </div>
                 </div>
             </div>
 

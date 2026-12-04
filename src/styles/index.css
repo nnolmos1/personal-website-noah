@@ -144,7 +144,7 @@ body {
 
 
 .about {
-   width: min(1100px, 90%); /* Set a maximum width of 900px or 90% of the viewport width, whichever is smaller */
+   width: min(1000px, 90%); /* Set a maximum width of 1000px or 90% of the viewport width, whichever is smaller */
    margin: 0 auto;
    padding: 5em 0;
 }
@@ -300,9 +300,22 @@ body {
 /*SKILLS */
 .skill-card {
    /* border: 2px dashed rgba(241, 245, 249, 0.5); */
-   padding: 1.5em 14.5em;
+   display: flex;
+   align-items: flex-start;
+   gap: 1.25em;
+   padding: 1.5em 0;
    margin-bottom: 2em;
    border-radius: 8px;
+}
+
+.skill-icon {
+   flex-shrink: 0;
+   font-size: 5rem;
+   margin: 0.15em 0.9em 0.15em 0.9em;
+}
+
+.skill-content {
+   min-width: 0;
 }
 
 .skill-card h4 {
@@ -337,7 +350,7 @@ body {
 
 .experience {
    padding: 5em 0 7em;
-   width: min(1100px, 90%);
+   width: min(1000px, 90%);
    margin: 0 auto;
 }
 
@@ -607,7 +620,8 @@ body {
 /* CONTACT SECTION */
 
 .contact {
-   background: #1A1A1A;
+   background: linear-gradient(115deg, #1A1A1A 4.79%, #090E18 100.69%);
+;
 }
 
 .contact-content {
