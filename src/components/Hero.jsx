@@ -9,7 +9,7 @@ export default function Hero() {
         <div id="hero" className="hero">
             <section id="hero-left">
                 <h2 id="hero-heading"> HI, I'M </h2>
-                <h2 id="hero-name"> ⌞Noah!⌝ </h2>
+                <h2 id="hero-name"> Noah! </h2>
                 <p id="hero-description"> CS + Design Student @ UIC | Aspiring Developer & Digital Designer </p>
 
                 <div id="hero-btns">
