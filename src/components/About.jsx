@@ -20,7 +20,7 @@ export default function About() {
         <div className="about-details">
             <div className="education">
                 <div className="subsection-heading">
-                    <h3>EDUCATION</h3>
+                    <h3> MY EDUCATION_</h3>
                 </div>
 
                 <div className="education-content">
@@ -49,14 +49,14 @@ export default function About() {
             <div className="skills-section">
 
                 <div className="subsection-heading">
-                    <h3>SKILLS & TOOLS</h3>
+                    <h3>SKILLS & TOOLS_</h3>
                 </div>
 
                 <div className="skills-grid">
 
                     <div className="skill-card">
                         <div className="skill-content">
-                            <h4>Development_ </h4>
+                            <h4>Development &lt;/&gt;</h4>
 
                             <div className="skill-tags">
                                 <span>HTML</span>
@@ -73,7 +73,7 @@ export default function About() {
 
                     <div className="skill-card">
                         <div className="skill-content">
-                            <h4>Design_</h4>
+                            <h4>Design ✎</h4>
 
                             <div className="skill-tags">
                                 <span>Figma</span>
@@ -90,7 +90,7 @@ export default function About() {
 
                 <div className="skill-card exploring-card">
                     <div className="skill-content">
-                        <h4>Currenty Exploring_</h4>
+                        <h4>Currenty Exploring 🔍︎</h4>
 
                         <div className="skill-tags">
                             <span>Advanced React</span>

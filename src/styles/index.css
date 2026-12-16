@@ -163,8 +163,8 @@ body {
    font-family: 'Google Sans Code', monospace;
    color: #94a3b8;
    margin-right: 0.125em;
-   font-weight: 300;
-   font-size: 1.5rem;
+   font-weight: 400;
+   font-size: 1.25rem;
 }
 
 .about-intro {
@@ -186,6 +186,7 @@ body {
    color: #cbd5e1;
    margin-top: 0;
    margin-bottom: 1.5rem;
+   font-weight: 350;
 }
 
 .about-photo img{
@@ -220,12 +221,10 @@ body {
 }
 
 .subsection-heading h3 {
-   font-family: 'DM Sans', sans-serif;
-   font-size: 1.5rem;
-   letter-spacing: 0.1em;
-   white-space: nowrap;
-   margin-right: 0.5em;
-   font-weight: 500;
+   font-family: 'Google Sans Code', monospace;
+   font-size: 1.25rem;
+   letter-spacing: 0.12em;
+   font-weight:500;
    color: #94a3b8;
 }
 
@@ -299,7 +298,7 @@ body {
    color: #94a3b8;
    border: 1.75px solid rgba(241, 245, 249, 0.25);
    padding: 0.6em 1.2em;
-   border-radius: 6px;
+   border-radius: 4px;
 }
 
 .school-involvement > span {
@@ -315,7 +314,7 @@ body {
    gap: 1.25em;
    padding: 0;
    margin-bottom: 2em;
-   border-radius: 8px;
+   border-radius: 4px;
 }
 
 .skill-icon {
@@ -330,7 +329,7 @@ body {
 
 .skill-card h4 {
    font-family: 'DM Sans', sans-serif;
-   font-size: 1.25rem;
+   font-size: 1.5rem;
    letter-spacing: 0.05em;
    margin: 0 0 1.5em 0;
    font-weight: 500;
@@ -351,7 +350,7 @@ body {
    color: #94a3b8;
    border: 1.75px solid rgba(241, 245, 249, 0.25);
    padding: 0.6em 1.2em;
-   border-radius: 6px; 
+   border-radius: 4px; 
 }
 
 
@@ -359,7 +358,7 @@ body {
 
 
 .experience {
-   padding: 5em 0 7em;
+   padding: 5em 0 5em;
    width: min(1000px, 90%);
    margin: 0 auto;
 }
@@ -438,7 +437,7 @@ body {
    display: flex;
    flex-direction: column;
    border: 2px solid rgba(241, 245, 249, 0.25);
-   max-width: 800px;
+   max-width: 1000px;
    width: 100%;
    padding: 1.5rem 2rem;
    border-radius: 0.75rem;
@@ -499,7 +498,7 @@ body {
    color: #94a3b8;
    border: 1.75px solid rgba(241, 245, 249, 0.25);
    padding: 0.6em 1.2em;
-   border-radius: 6px; 
+   border-radius: 4px; 
 }
 
 /* PROJECTS SECTION */
@@ -585,7 +584,7 @@ body {
    color: #94a3b8;
    border: 1.75px solid rgba(241, 245, 249, 0.25);
    padding: 0.6em 1.2em;
-   border-radius: 6px;
+   border-radius: 4px;
 }
 
 .project-link {

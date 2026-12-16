@@ -6,7 +6,7 @@ import noImg from "../images/noimage.png";
 export default function Projects() {
     return (
         <section id="projects" className="projects">
-            <h2 className="section-heading"> <span className="section-number">03</span> PROJECTS </h2>
+            <h2 className="section-heading"> <span className="section-number">03 / </span> PROJECTS </h2>
 
             <p className="section-subheading"> A mix of highlighted experiences, coursework, and personal projects </p>
 
@@ -27,7 +27,7 @@ export default function Projects() {
 
                 <ProjectCard
                     title="Erie House Website"
-                    description="Website redesign project for a Chicago nonprofit organization."
+                    description="Website redesign project for a Chicago based nonprofit organization."
                     image={noImg}
                     tags={["Product Design", "UX Research", ]}
                     link="#"
