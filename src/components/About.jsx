@@ -9,18 +9,18 @@ export default function About() {
             <div className="about-text">
             <p>My name is Noah, and I am currently a Sophomore at the <span className="bold">University of Illinois Chicago</span> majoring in <span className="bold">Computer Science + Design.</span> </p>
             <p>Recently I’ve been exploring the worlds of <span className="bold">frontend development</span> & <span className="bold">web design</span>, building things with Figma, React, HTML, CSS, and JavaScript. I'm also a product designer on the founding team for the UIC Chapter of Hack4Impact, a student organization dedicated to using technology for social good. However I’m always looking for opportunities to build new skills and explore new technologies.</p>
-            <p>Outside of my studies, you can catch me [need smthg here], working out, or exploring the city! I enjoy digital art, graphic design, and I've recently been exploring photography.</p>
+            <p>Outside of my studies, you can catch me working out, exploring the city, or pursuing my creative interests! I'm drawn to digital art, graphic design, and I've recently been interested in photography.</p>
             </div>
 
             <div className="about-photo">
-                <img src="./src/images/mylittleme.jpg" alt="Noah Olmos" />
+                <img src="./src/images/suit_photo.png" alt="Noah Olmos" />
             </div>
         </div>
         {/* <div className="heading-line"></div> */}
         <div className="about-details">
             <div className="education">
                 <div className="subsection-heading">
-                    <h3> MY EDUCATION_</h3>
+                    <h3> EDUCATION_</h3>
                 </div>
 
                 <div className="education-content">
@@ -63,7 +63,7 @@ export default function About() {
                                 <span>CSS</span>
                                 <span>JavaScript</span>
                                 <span>React</span>
-                                <span>C++</span>
+                                <span>C/C++</span>
                                 <span>SwiftUI</span>
                                 <span>Frontend Development</span>
                                 <span>Git/GitHub</span>
@@ -77,11 +77,10 @@ export default function About() {
 
                             <div className="skill-tags">
                                 <span>Figma</span>
-                                <span>UI/UX</span>
-                                <span>User Interface Design</span>
-                                <span>Web Design</span>
                                 <span>Adobe Photoshop</span>
                                 <span>Adobe Illustrator</span>
+                                <span>UI/UX</span>
+                                <span>Web Design</span>
                                 <span>Photography</span>
                             </div>
                         </div>
@@ -96,7 +95,6 @@ export default function About() {
                             <span>Advanced React</span>
                             <span>p5.js</span>
                             <span>Typography</span>
-                            <span>C/C++</span>
                             <span>AI Tools</span>
                         </div>
                     </div>

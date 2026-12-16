@@ -11,7 +11,7 @@ body {
    min-height: 100vh;
    font-family: 'DM Sans', sans-serif;
    color: #f1f5f9;
-   background: #1A1A1A;
+   background: #151515;
    background-repeat: repeat;
 }
 
@@ -51,18 +51,44 @@ body {
    text-decoration: none;
 }
 
+.hamburger {
+   display: none;
+   background: transparent;
+   border: none;
+   color: #f1f5f9;
+   font-size: 1.5rem;
+   cursor: pointer;
+}
+
 /*HERO SECTION*/ 
 
 #hero {
-   height: 60vh;
+   min-height: 85vh;
    width: min(1100px, 90%); /* Set a maximum width of 1000px or 90% of the viewport width, whichever is smaller */
    margin: 0 auto;
+   gap: 2em;
+
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
 }
 
 #hero-left {
-   margin: 12em 0em;
+   margin: 0;
    max-width: 500px;
    width: 100%;
+   flex: 1;
+   min-width: 0;
+}
+
+#hero-right {
+   flex: 1;
+   min-width: 0;
+   display: flex;
+   justify-content: center;
+   flex: 1;
+   min-width: 0;
+   padding-left: 0; /* Add padding to the left of the right section, scaling with viewport width */
 }
 
 #hero-heading {
@@ -77,7 +103,7 @@ body {
 
 #hero-name {
    font-family: 'DM Sans', sans-serif;
-   font-size: 8em;
+   font-size: clamp(4rem, 8vw, 7rem);
    color: #f1f5f9;
    margin: 0;
    letter-spacing: 0.025em;
@@ -141,6 +167,22 @@ body {
    color: #94a3b8;
 }
 
+.star-art {
+   position: relative;
+   width: 100%;
+   height: auto;
+   overflow: hidden;
+   width: 100%;
+   max-width: 450px;
+}
+
+.star-art canvas {
+   display: block;
+   max-width: 100%;
+   width: 100% !important;
+   height: auto !important;
+}
+
 
 /* ABOUT SECTION */
 
@@ -148,7 +190,7 @@ body {
 .about {
    width: min(1100px, 90%); /* Set a maximum width of 1000px or 90% of the viewport width, whichever is smaller */
    margin: 0 auto;
-   padding: 5em 0;
+   padding: 5em 0 0;
 }
 
 .section-heading {
@@ -157,6 +199,7 @@ body {
    letter-spacing: 0.05em;
    margin-bottom: 0.5em;
    font-weight: 500;
+   
 }
 
 .section-number {
@@ -191,12 +234,11 @@ body {
 
 .about-photo img{
    aspect-ratio: 1/1;
-   width: min(300px, 35vw); /* Set a max width of 300px or 35% of the vp width (whichever is smaller) */
+   width: min(350px, 35vw); /* Set a max width of 300px or 35% of the vp width (whichever is smaller) */
    border-radius: 999px;
    background: #c7c7c7;
    object-fit: cover; 
-   object-position: center 40%;
-   filter: brightness(9000%);
+   object-position: center 10%;
 
    flex-shrink: 0; /* Prevent the image from shrinking */
 }
@@ -299,6 +341,13 @@ body {
    border: 1.75px solid rgba(241, 245, 249, 0.25);
    padding: 0.6em 1.2em;
    border-radius: 4px;
+   background: rgba(9, 14, 24, 0.28);
+   transition: transform 0.2s ease-in-out;
+
+}
+
+.school-detail-tags span:hover {
+   transform: translateY(-4px);
 }
 
 .school-involvement > span {
@@ -331,7 +380,7 @@ body {
    font-family: 'DM Sans', sans-serif;
    font-size: 1.5rem;
    letter-spacing: 0.05em;
-   margin: 0 0 1.5em 0;
+   margin: 0 0 1em 0;
    font-weight: 500;
 }
 
@@ -351,6 +400,13 @@ body {
    border: 1.75px solid rgba(241, 245, 249, 0.25);
    padding: 0.6em 1.2em;
    border-radius: 4px; 
+   background: rgba(9, 14, 24, 0.28);
+   transition: transform 0.2s ease-in-out;
+
+}
+
+.skill-tags span:hover {
+   transform: translateY(-4px);
 }
 
 
@@ -378,7 +434,6 @@ body {
    align-items: stretch;
    text-align: left;
    gap: 1.5rem;
-   padding: 0.5rem 0 1rem;
 }
 
 .experience-content::before {
@@ -420,6 +475,7 @@ body {
    background: #101722;
    box-shadow: 0 0 0 0.35rem rgba(16, 23, 34, 0.9);
    text-shadow: 0 0 0.75rem rgba(241, 245, 249, 0.8);
+   /* animation: star-glow 1.5s infinite alternate; */
 }
 
 /* @keyframes star-glow {
@@ -724,6 +780,45 @@ body {
 /* MEDIA QUERIES */
 
 @media (max-width: 768px) {
+
+   .hamburger {
+      display: block;
+   }
+
+   .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      flex-direction: column;
+      gap: 1.5em;
+      padding: 2em 5%;
+      background: #151515;
+      border-bottom: 1px solid rgba(241, 245, 249, 0.15);
+   }
+
+   .nav-links.open {
+      display: flex;
+   }
+
+   #hero {
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 0 2rem;
+      gap: 1rem;
+   }
+
+   #hero-right {
+      width: 80%;
+      padding-left: 0;
+   }
+
+   #hero-left {
+      max-width: 80%;
+      width: 100%;
+   }
+
    .about-intro {
       flex-direction: column-reverse;
       align-items: center;

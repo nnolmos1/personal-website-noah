@@ -2,6 +2,7 @@ import { HiMiniArrowTurnRightDown } from "react-icons/hi2";
 import { SiGmail } from "react-icons/si";
 import { FaGithub } from "react-icons/fa";
 import { FaLinkedin } from "react-icons/fa";
+import StarArt from "./StarArt";
 
 
 export default function Hero() {
@@ -22,6 +23,10 @@ export default function Hero() {
                     <a href="https://github.com/nnolmos1" target="_blank"><FaGithub /></a>
                     <a href="https://www.linkedin.com/in/noaholmos/" target="_blank"><FaLinkedin /></a>
                 </div>
+            </section>
+
+            <section id="hero-right">
+                <StarArt />
             </section>
         </div>
     )
