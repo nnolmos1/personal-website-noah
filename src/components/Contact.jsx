@@ -9,7 +9,7 @@ export default function Contact() {
             <div className="contact-content">
                 <div className="contact-top">
                     <div className ="contact-top-left">
-                    <h3 className="contact-heading"> <span className="section-number">04</span> CONTACT </h3>
+                    <h3 className="contact-heading"> <span className="section-number">04 / </span> CONTACT </h3>
                     <p className="contact-text"> Feel free to reach out!! Always happy to meet new people, collaborate with others, and just chat about development and design :) </p>
                     </div>
                     {/* Image or graphic here */}
@@ -27,7 +27,7 @@ export default function Contact() {
                 </div>
                 <div className="contact-botton">
                     <p className="contact-email"> nnolmos1@gmail.com </p>
-                    <p className="footer-text"> <span className="cpy">&copy;</span> 2026 Noah Olmos · [ N.01 ] </p>   
+                    <p className="footer-text"> <span className="cpy">&copy;</span> 2026 Noah Olmos · N.01</p>   
                 </div>
                 {/* <p className="faded"> Roblox: HiWintry </p> */}
             </div>

@@ -15,6 +15,10 @@ export default function StarArt() {
                 p.createCanvas(450, 450); //create canvas
                 p.noStroke(); //rmove outlines from shapes
 
+                p.textFont("monospace");
+                p.textSize(9);
+                p.textAlign(p.CENTER, p.CENTER);
+
                 //Generate particles inside a four-pointed star shape
                 //Loop through possible x and y coordinates 
                 // The increment of 6 controls the spacing between particles
@@ -45,7 +49,11 @@ export default function StarArt() {
 
                         // Store particles belonging to either shape
                         if (star || ring) {
-                            points.push({ x, y });
+                            points.push({
+                                x,
+                                y,
+                                char: p.random(["0", "+", "*", ";", "1"])
+                            });
                         }
                     }
                 }
@@ -57,9 +65,15 @@ export default function StarArt() {
                 p.clear(); // Clear prev frame and keep background transparent
                 p.translate(p.width / 2, p.height / 2); // Move coord origin (0, 0) to center of the canvas
 
-                // Loop thru every particle in the star
-                points.forEach(({x,y}) => {
+                let t = p.millis() * 0.0015;
 
+                p.drawingContext.shadowBlur = 5;
+                p.drawingContext.shadowColor = "rgba(241, 245, 249, 0.7)";
+
+                // Loop thru every particle in the star
+                points.forEach(({x,y, char}) => {
+
+                    
                     // Calculate the horizontal and vertical differences
                     // between the particle and the mouse position
                     // Adjust mouse coordinates to match the centered origin
@@ -71,25 +85,28 @@ export default function StarArt() {
                     let distance = Math.hypot(dx, dy);
 
                     // Calculate how strongly the mouse repels the particle
-                    // 80 = radius of mouse interaction
-                    // 30 = maximum displacement of a particle
+                    // 150 = radius of mouse interaction
+                    // 25 = maximum displacement of a particle
                     // Math.max prevents the force from becoming negative
                     // Math.pow raises the result to the power of 2
-                    let force = Math.pow(Math.max(0, 1 - distance / 100), 2) * 25;
+                    let force = Math.pow(Math.max(0, 1 - distance / 150), 2) * 25;
                     // Calculate the angle pointing away from the mouse
                     let angle = Math.atan2(dy, dx);
 
                     // Set particle color to off-white
                     p.fill("#f1f5f9");
 
+                    let warpX = Math.sin(y * 0.025 + t) * 2;
+                    let warpY = Math.cos(x * 0.025 + t) * 2;
+
                     // Draw the particle at its displaced position
                     // Cosine determines horizontal displacement
                     // Sine determines vertical displacement
                     // 2.5 determines the diameter of each particle
-                    p.circle(
-                        x + Math.cos(angle) * force,
-                        y + Math.sin(angle) * force,
-                        2.5
+                    p.text(
+                        char,
+                        x + Math.cos(angle) * force + warpX,
+                        y + Math.sin(angle) * force + warpY
                     );
                 });
             };

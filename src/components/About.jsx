@@ -3,12 +3,12 @@ export default function About() {
     return (
         <section id="about" className="about">
 
-        <h2 className="section-heading"><span className="section-number">01 /</span> ABOUT ME</h2>
+        <h2 className="section-heading"><span className="section-number">01 / </span> ABOUT ME</h2>
 
         <div className="about-intro">
             <div className="about-text">
-            <p>My name is Noah, and I am currently a Sophomore at the <span className="bold">University of Illinois Chicago</span> majoring in <span className="bold">Computer Science + Design.</span> </p>
-            <p>Recently I’ve been exploring the worlds of <span className="bold">frontend development</span> & <span className="bold">web design</span>, building things with Figma, React, HTML, CSS, and JavaScript. I'm also a product designer on the founding team for the UIC Chapter of Hack4Impact, a student organization dedicated to using technology for social good. However I’m always looking for opportunities to build new skills and explore new technologies.</p>
+            <p>Welcome to my website! I'm Noah, a Sophomore at the <span className="bold">University of Illinois Chicago</span> majoring in <span className="bold">Computer Science + Design.</span> </p>
+            <p>Recently I’ve been exploring the worlds of <span className="bold">frontend development</span> & <span className="bold">web design</span>, building things with Figma, React, HTML, CSS, and JavaScript. I'm also a product designer on the founding team for the UIC Chapter of Hack4Impact, a student organization dedicated to using technology for social good. I’m always looking for opportunities to build new skills, meet new people, and explore new technologies.</p>
             <p>Outside of my studies, you can catch me working out, exploring the city, or pursuing my creative interests! I'm drawn to digital art, graphic design, and I've recently been interested in photography.</p>
             </div>
 

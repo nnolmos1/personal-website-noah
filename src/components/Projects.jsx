@@ -8,11 +8,9 @@ export default function Projects() {
         <section id="projects" className="projects">
             <h2 className="section-heading"> <span className="section-number">03 / </span> PROJECTS </h2>
 
-            <p className="section-subheading"> A mix of highlighted experiences, coursework, and personal projects </p>
+            <p className="section-subheading"> A mix of highlighted experiences, coursework, and personal projects I have worked on.</p>
 
             <div className="heading-divider">
-                <span className="divider-line"></span>
-                <span className="divider-star">✦</span>
                 <span className="divider-line"></span>
             </div>
 

@@ -11,7 +11,7 @@ export default function Hero() {
             <section id="hero-left">
                 <h2 id="hero-heading"> HI, I'M </h2>
                 <h2 id="hero-name"> Noah! </h2>
-                <p id="hero-description"> CS + Design Student @ UIC | Aspiring Developer & Digital Designer </p>
+                <p id="hero-description"> CS + Design Student @ UIC ✦ Aspiring Developer & Digital Designer </p>
 
                 <div id="hero-btns">
                     <a id="herobtn1" className="btn" href="#projects">View My Work <HiMiniArrowTurnRightDown /></a>
@@ -28,6 +28,13 @@ export default function Hero() {
             <section id="hero-right">
                 <StarArt />
             </section>
+
+            <a href="#about" className="scroll-arrow" aria-label="Scroll to About">
+                <svg width="20" height="44" viewBox="0 0 20 44"
+                    fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <path d="M10 2 V40 M3 33 L10 40 L17 33" />
+                </svg>
+            </a>
         </div>
     )
 }
