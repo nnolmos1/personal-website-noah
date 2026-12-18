@@ -17,7 +17,7 @@ export default function Projects() {
             <div className="projects-grid"> 
                 <ProjectCard
                     title="Olive - iOS"
-                    description="AI-powered nutrition assistant designed around accessibility and dietary needs."
+                    description="AI-powered iOS nutrition assistant designed to help users navigate dietary restrictions."
                     image={oliveImg}
                     tags={["SwiftUI", "Figma", "AI"]}
                     link="#"
@@ -25,7 +25,7 @@ export default function Projects() {
 
                 <ProjectCard
                     title="Erie House Website"
-                    description="Website redesign project for a Chicago based nonprofit organization."
+                    description="Website redesign project for a Erie Neighborhood House, a Chicago nonprofit organization."
                     image={noImg}
                     tags={["Product Design", "UX Research", ]}
                     link="#"
@@ -42,7 +42,7 @@ export default function Projects() {
 
                 <ProjectCard
                     title="InsureLit"
-                    description="Health & insurance literacy app prototype designed to help users navigate the complexities of healthcare."
+                    description="Health & insurance literacy app designed to help users navigate the complexities of healthcare."
                     image={insurelitImg}
                     tags={["Figma", "UI/UX", "Frontend"]}
                     link="#"
@@ -57,8 +57,8 @@ export default function Projects() {
                 />
 
                 <ProjectCard
-                    title="Olive - iOS"
-                    description="AI-powered nutrition assistant designed around accessibility and dietary needs."
+                    title="ClubConnect"
+                    description="React-based dashboard helping UIC students discover, organize, and track campus clubs and activities."
                     image={noImg}
                     tags={["SwiftUI", "Figma", "AI"]}
                     link="#"
