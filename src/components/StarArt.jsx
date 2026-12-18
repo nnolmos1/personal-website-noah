@@ -70,6 +70,9 @@ export default function StarArt() {
                 p.drawingContext.shadowBlur = 5;
                 p.drawingContext.shadowColor = "rgba(241, 245, 249, 0.7)";
 
+                const starColor = getComputedStyle(document.documentElement)
+    .getPropertyValue("--text").trim();
+
                 // Loop thru every particle in the star
                 points.forEach(({x,y, char}) => {
 
@@ -94,7 +97,7 @@ export default function StarArt() {
                     let angle = Math.atan2(dy, dx);
 
                     // Set particle color to off-white
-                    p.fill("#f1f5f9");
+                    p.fill(starColor);
 
                     let warpX = Math.sin(y * 0.025 + t) * 2;
                     let warpY = Math.cos(x * 0.025 + t) * 2;

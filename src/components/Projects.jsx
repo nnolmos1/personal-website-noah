@@ -6,7 +6,7 @@ import noImg from "../images/noimage.png";
 export default function Projects() {
     return (
         <section id="projects" className="projects">
-            <h2 className="section-heading"> <span className="section-number">03 / </span> PROJECTS </h2>
+            <h2 className="section-heading"> <span className="section-number">03 / </span> Top Projects </h2>
 
             <p className="section-subheading"> A mix of highlighted experiences, coursework, and personal projects I have worked on.</p>
 

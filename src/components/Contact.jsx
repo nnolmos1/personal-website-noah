@@ -9,8 +9,8 @@ export default function Contact() {
             <div className="contact-content">
                 <div className="contact-top">
                     <div className ="contact-top-left">
-                    <h3 className="contact-heading"> <span className="section-number">04 / </span> CONTACT </h3>
-                    <p className="contact-text"> Feel free to reach out!! Always happy to meet new people, collaborate with others, and just chat about development and design :) </p>
+                    <h3 className="contact-heading"> <span className="section-number">05 / </span> Contact </h3>
+                    <p className="contact-text"> Feel free to reach out! I am always happy to meet new people, collaborate with others, and just chat about development and design :) </p>
                     </div>
                     {/* Image or graphic here */}
                 </div>

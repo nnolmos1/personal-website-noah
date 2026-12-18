@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false); {/* State to track whether the mobile menu is open or closed */}
@@ -25,6 +26,7 @@ export default function Navbar() {
                 <a href="/#projects" onClick={() => setMenuOpen(false)}>PROJECTS</a>
                 <a href="/#design" onClick={() => setMenuOpen(false)}>DESIGN</a>
                 <a href="/#contact" onClick={() => setMenuOpen(false)}>CONTACT</a>
+                <ThemeToggle />
             </div>
         </nav>
     );

@@ -19,7 +19,7 @@ export default function Design() {
 
     return (
         <section id="design" className="design">
-            <h2 className="section-heading"> <span className="section-number">04 / </span> DESIGN ARCHIVE</h2>
+            <h2 className="section-heading"> <span className="section-number">04 / </span> Design Archive </h2>
         
             <p className="section-subheading">
                 A collection of my explorations in typography,
