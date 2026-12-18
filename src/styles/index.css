@@ -43,7 +43,7 @@ body {
 
  .nav-links { 
    display: flex;
-   gap: 32px;
+   gap: 1.5em;
 }
 
 .navbar a {
@@ -98,7 +98,6 @@ body {
    margin: 0;
    letter-spacing: 0.1em;
    font-weight: 500;
-   margin-bottom: 0.5em;
 }
 
 #hero-name {
@@ -293,8 +292,8 @@ body {
 
 .subsection-heading h3 {
    font-family: 'Google Sans Code', monospace;
-   font-size: 1.25rem;
-   letter-spacing: 0.1em;
+   font-size: 1.5rem;
+   letter-spacing: 0.05em;
    font-weight:500;
    color: #94a3b8;
 }
@@ -305,29 +304,8 @@ body {
    flex: 1;
 }
 
-.education-logo svg {
-   width: 90%;
-   height: auto;
-   display: block;
-   margin: 0 auto;
-   color: #f1f5f9;
-   
-}
-
-.education-content {
-   display: flex;
-   align-items: center;
-   gap: 2rem;
-}
-
-.education-logo {
-   width: 190px;
-   flex-shrink: 0;
-}
-
 .education-text p {
    line-height: 1.5;
-   color: #cbd5e1;
 }
 
 .school-name {
@@ -340,20 +318,26 @@ body {
 }
 
 .degree {
-   color: #f1f5f9 !important;
+   color: #94a3b8;
    font-family: 'DM Sans', sans-serif;
    font-weight: 500;
    margin: 0;
-   margin-bottom: 1em;
-
 }
 
-.school-details {
-   font-size: 0.9rem !important;
-   color: #94a3b8 !important;
-   font-family: 'Google Sans Code', monospace;
+.expected-grad {
+   color: #94a3b8;
+   font-family: 'DM Sans', sans-serif;
+   font-weight: 400;
    margin: 0;
+}
 
+.honors, .involvement {
+   color: #f1f5f9;
+   font-family: 'DM Sans', sans-serif;
+   font-weight: 500;
+   margin: 1em 0 0.5em 0;
+   font-size: 1.25rem;
+   margin: 1em 0 0.5em 0;
 }
 
 .school-detail-tags {
@@ -407,8 +391,7 @@ body {
 
 .skill-card h4 {
    font-family: 'DM Sans', sans-serif;
-   font-size: 1.5rem;
-   letter-spacing: 0.05em;
+   font-size: 1.25rem;
    margin: 0 0 1em 0;
    font-weight: 500;
 }

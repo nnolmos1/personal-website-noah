@@ -23,6 +23,7 @@ export default function Navbar() {
                 <a href="/#about" onClick={() => setMenuOpen(false)}>ABOUT</a>
                 <a href="/#experience" onClick={() => setMenuOpen(false)}>EXPERIENCE</a>
                 <a href="/#projects" onClick={() => setMenuOpen(false)}>PROJECTS</a>
+                <a href="/#design" onClick={() => setMenuOpen(false)}>DESIGN</a>
                 <a href="/#contact" onClick={() => setMenuOpen(false)}>CONTACT</a>
             </div>
         </nav>

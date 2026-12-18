@@ -26,19 +26,23 @@ export default function About() {
                 <div className="education-content">
                     <div className="education-text">
                         <p className="school-name">University of Illinois Chicago</p>
-                        <p className="degree">B.S. in CS + Design, Exp. 2029</p>
-                        <div className="school-details">
+                        <p className="degree">B.S. in Computer Science + Design</p>
+                        <p className="degree">Minor in Business Analytics </p>
+                        <p className="expected-grad">Expected: 2029 | 4.0 GPA</p>
+
+                        <p className="honors">Honors</p>
+                        <div className="school-detail-tags">
+                            <span>Honors College</span>
+                            <span>Chancellor's Fellows Scholar</span>
+                            <span>Wentcher Scholar</span>
+                        </div>
+
+                        <p className="involvement">Involvement</p>
+                        <div className="school-involvement">
                             <div className="school-detail-tags">
-                                <span>4.0 GPA</span>
-                                <span>Honors College</span>
-                                <span>Chancellor's Fellows Scholar</span>
-                            </div>
-                            <div className="school-involvement">
-                                <div className="school-detail-tags">
-                                    <span>ACM Web Dev SIG</span>
-                                    <span>AASIA</span>
-                                    <span>Hack4Impact UIC</span>
-                                </div>
+                                <span>ACM Web Dev SIG </span>
+                                <span>AASIA</span>
+                                <span>Hack4Impact UIC </span>
                             </div>
                         </div>
                     </div>
