@@ -1,46 +1,74 @@
-export default function Design() {
-    const designs = [
-        {
-            title: "Typography Studies",
-            description: "Typography",
-            image: ""
-        },
-        {
-            title: "Poster Design",
-            description: "Graphic Design",
-            image: ""
-        },
-        {
-            title: "Visual Explorations",
-            description: "Creative Coding",
-            image: ""
-        }
-    ];
+import DesignCard from "./DesignCard";
+import noImg from "../images/noimage.png";
 
+export default function Design() {
     return (
         <section id="design" className="design">
-            <h2 className="section-heading"> <span className="section-number">04 / </span> Design Archive </h2>
-        
+
+            <h2 className="section-heading">
+                <span className="section-number">04 / </span>
+                Design Archive
+            </h2>
+
             <p className="section-subheading">
-                A collection of my explorations in typography,
-                visual design, and creative coding.
+                A collection of my explorations in visual design,
+                typography, photography, and creative coding.
             </p>
 
-            <div className="design-grid">
-                {designs.map((design, index) => (
-                    <div className="design-card" key={index}>
-                        <div className="design-image">
-                            {design.image && (
-                                <img src={design.image} alt={design.title} />
-                            )}
-                        </div>
+            <div className="heading-divider">
+                <span className="divider-line"></span>
+            </div>
 
-                        <div className="design-info">
-                            <h3>{design.title}</h3>
-                            <span>{design.category}</span>
-                        </div>
-                    </div>
-                ))}
+            <div className="design-grid">
+
+                <div className="design-column">
+                    <DesignCard
+                        title="Lollapalooza"
+                        category="DES208 / Typography"
+                        images={[noImg, noImg, noImg]}
+                        ratio="3 / 4"
+                    />
+
+                    <DesignCard
+                        title="The Neighbourhood"
+                        category="Personal / Graphic Design"
+                        image={noImg}
+                        ratio="3 / 4"
+                    />
+                </div>
+
+                <div className="design-column">
+                    <DesignCard
+                        title="Selected Photography"
+                        category="DES160 / Photography"
+                        images={[noImg, noImg, noImg]}
+                        ratio="4 / 3"
+                    />
+
+                    <DesignCard
+                        title="Logo in Motion"
+                        category="Personal / Creative Coding"
+                        image={noImg}
+                        ratio="1 / 1"
+                    />
+                </div>
+
+                <div className="design-column">
+                    <DesignCard
+                        title="Game of Life"
+                        category="DES255 / Computational Design"
+                        images={[noImg, noImg, noImg]}
+                        ratio="3 / 4"
+                    />
+
+                    <DesignCard
+                        title="Flower Bloom"
+                        category="DES150 / Motion Design"
+                        image={noImg}
+                        ratio="1 / 1"
+                    />
+                </div>
+
             </div>
         </section>
     );

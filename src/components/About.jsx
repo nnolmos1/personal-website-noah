@@ -20,15 +20,15 @@ export default function About() {
         <div className="about-details">
             <div className="education">
                 <div className="subsection-heading">
-                    <h3> EDUCATION_</h3>
+                    <h3> EDUCATION</h3>
                 </div>
 
                 <div className="education-content">
                     <div className="education-text">
                         <p className="school-name">University of Illinois Chicago</p>
                         <p className="degree">B.S. in Computer Science + Design</p>
-                        <p className="degree">Minor in Business Analytics </p>
-                        <p className="expected-grad">Expected: 2029 | 4.0 GPA</p>
+                        <p className="minor">Minor in Business Analytics </p>
+                        <p className="expected-grad">✦ Expected: 2029 ✦ 4.0 GPA</p>
 
                         <p className="honors">Honors</p>
                         <div className="school-detail-tags">
@@ -53,7 +53,7 @@ export default function About() {
             <div className="skills-section">
 
                 <div className="subsection-heading">
-                    <h3>SKILLS & TOOLS_</h3>
+                    <h3>SKILLS & TOOLS</h3>
                 </div>
 
                 <div className="skills-grid">

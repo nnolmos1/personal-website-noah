@@ -19,15 +19,15 @@ export default function Projects() {
                     title="Olive - iOS"
                     description="AI-powered iOS nutrition assistant designed to help users navigate dietary restrictions."
                     image={oliveImg}
-                    tags={["SwiftUI", "Figma", "AI"]}
+                    tags={["SwiftUI", "Figma", "AI", "App Design"]}
                     link="#"
                 />
 
                 <ProjectCard
                     title="Erie House Website"
-                    description="Website redesign project for a Erie Neighborhood House, a Chicago nonprofit organization."
+                    description="Website revamp project for Erie Neighborhood House, a Chicago nonprofit organization."
                     image={noImg}
-                    tags={["Product Design", "UX Research", ]}
+                    tags={["Product Design", "UX Research", "Web Design", "Wordpress" ]}
                     link="#"
                 />
 
@@ -44,7 +44,7 @@ export default function Projects() {
                     title="InsureLit"
                     description="Health & insurance literacy app designed to help users navigate the complexities of healthcare."
                     image={insurelitImg}
-                    tags={["Figma", "UI/UX", "Frontend"]}
+                    tags={["Figma", "UI/UX", "SwiftUI", "App Design"]}
                     link="#"
                 />
 
@@ -58,19 +58,19 @@ export default function Projects() {
 
                 <ProjectCard
                     title="ClubConnect"
-                    description="React-based dashboard helping UIC students discover, organize, and track campus clubs and activities."
+                    description="React-based dashboard helping UIC students discover, organize, and track campus clubs and activities. My role was largely frontend focused."
                     image={noImg}
-                    tags={["SwiftUI", "Figma", "AI"]}
+                    tags={["Web Development", "React", "Figma"]}
                     link="#"
                 />
 
-                <ProjectCard
+                {/* <ProjectCard
                     title="InsureLit"
                     description="Health & Insurance Literacy app designed to help users navigate the complexities of healthcare."
                     image={noImg}
                     tags={["Figma", "UI/UX", "Frontend"]}
                     link="#"
-                />
+                /> */}
             </div>
         </section>
     )
