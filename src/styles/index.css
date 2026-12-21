@@ -80,7 +80,7 @@ body {
 
  #hero-link {
    font-size: 1.5em;
-   font-weight: 500;
+   font-weight: 400;
  }
 
  .nav-links { 
@@ -252,7 +252,7 @@ body {
 }
 
 #hero-socials svg:hover {
-   transform: scale(1.1);
+   transform: scale(1.1);  
 
 }
 
