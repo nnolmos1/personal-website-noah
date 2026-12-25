@@ -155,6 +155,22 @@ body {
    display: flex;
    align-items: center;
    justify-content: space-between;
+
+   isolation: isolate; /* Create a new stacking context for the hero section */
+}
+
+#hero::before {
+   content: "";
+   position: absolute;
+   inset: 0;
+   background-image:
+      linear-gradient(var(--text) 1px, transparent 1px),
+      linear-gradient(90deg, var(--text) 1px, transparent 1px);
+   background-size: 40px 40px;
+   opacity: 0.08;
+   mask-image: radial-gradient(ellipse, black 10%, transparent 75%);
+   pointer-events: none;
+   z-index: -1;
 }
 
 #hero-left {
@@ -825,6 +841,19 @@ body {
    font-size: 0.75rem;
    color: #cbd5e1;
    margin: 0.4em 0 0;
+
+   /*Make the text fade in and slide up when the mouse hovers over the design card */
+   opacity: 0;
+   max-height: 0;
+   transform: translateY(8px);
+   transition: opacity 0.3s ease, transform 0.3s ease, max-height 0.3s ease;
+}
+
+.design-card:hover .design-overlay p,
+.design-card:focus-within .design-overlay p {
+   opacity: 1;
+   max-height: 40px;
+   transform: translateY(0);
 }
 
 .slide-prev,

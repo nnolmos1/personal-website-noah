@@ -1,6 +1,27 @@
 import DesignCard from "./DesignCard";
 import noImg from "../images/noimage.png";
 
+const photography = Object.values(
+    import.meta.glob("../images/design/photography/*.webp", {
+        eager: true,
+        import: "default"
+    })
+);
+
+const gameoflife = Object.values(
+    import.meta.glob("../images/design/gameoflife/*.webp", {
+        eager: true,
+        import: "default"
+    })
+);
+
+const typography = Object.values(
+    import.meta.glob("../images/design/typography/*.webp", {
+        eager: true,
+        import: "default"
+    })
+);
+
 export default function Design() {
     return (
         <section id="design" className="design">
@@ -24,9 +45,9 @@ export default function Design() {
                 <div className="design-column">
                     <DesignCard
                         title="Lollapalooza"
-                        category="DES208 / Typography"
-                        images={[noImg, noImg, noImg]}
-                        ratio="3 / 4"
+                        category="DES208 / typography poster studies"
+                        images={typography}
+                        ratio="10 / 16"
                     />
 
                     <DesignCard
@@ -41,7 +62,7 @@ export default function Design() {
                     <DesignCard
                         title="Selected Photography"
                         category="DES160 / Photography"
-                        images={[noImg, noImg, noImg]}
+                        images={photography}
                         ratio="4 / 3"
                     />
 
@@ -56,9 +77,9 @@ export default function Design() {
                 <div className="design-column">
                     <DesignCard
                         title="Game of Life"
-                        category="DES255 / Computational Design"
-                        images={[noImg, noImg, noImg]}
-                        ratio="3 / 4"
+                        category="DES255 / computational design poster series"
+                        images={gameoflife}
+                        ratio="10 / 16"
                     />
 
                     <DesignCard

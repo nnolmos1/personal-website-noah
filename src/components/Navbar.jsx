@@ -7,7 +7,7 @@ export default function Navbar() {
     return (
         <nav className="navbar">
             <a href="#" id="hero-link">
-                N.01<span className="faded"></span>
+                N.01<span className="faded">MOS</span>
             </a>
 
             {/* Mobile hamburger button */}
