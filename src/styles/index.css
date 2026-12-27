@@ -147,7 +147,7 @@ body {
 
 #hero {
    min-height: 85vh;
-   width: min(1100px, 90%); /* Set a maximum width of 1000px or 90% of the viewport width, whichever is smaller */
+   width: min(1050px, 90%); /* Set a maximum width of 1000px or 90% of the viewport width, whichever is smaller */
    margin: 0 auto;
    gap: 2em;
    position: relative;
@@ -322,7 +322,7 @@ body {
 
 
 .about {
-   width: min(1100px, 90%); /* Set a maximum width of 1000px or 90% of the viewport width, whichever is smaller */
+   width: min(1050px, 90%); /* Set a maximum width of 1000px or 90% of the viewport width, whichever is smaller */
    margin: 0 auto;
    padding: 5em 0 0;
 }
@@ -539,7 +539,7 @@ body {
 
 .experience {
    padding: 5em 0 1em;
-   width: min(1100px, 90%);
+   width: min(1050px, 90%);
    margin: 0 auto;
 }
 
@@ -683,7 +683,7 @@ body {
 /* PROJECTS SECTION */
 
 .projects {
-   width: min(1100px, 90%); 
+   width: min(1050px, 90%); 
    margin: 0 auto;
    padding: 5em 0;
 }
@@ -712,7 +712,7 @@ body {
 .projects-grid {
    display: grid;
    grid-template-columns: repeat(3, 1fr);
-   gap: 2.5em;
+   gap: 1.5em;
    margin: 2em 0 2em 0;
 }
 
@@ -782,7 +782,7 @@ body {
 /* DESIGN ARCHIVE */
 
 .design {
-   width: min(1100px, 90%);
+   width: min(1050px, 90%);
    margin: 0 auto;
    padding: 5em 0;
 }
@@ -828,32 +828,30 @@ body {
    );
 
    color: #f1f5f9;
-}
 
-.design-overlay h3 {
-   font-size: 1rem;
-   font-weight: 500;
-   margin: 0;
+   opacity: 0;
+   transform: translateY(8px);
+   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .design-overlay p {
    font-family: "Google Sans Code", monospace;
    font-size: 0.75rem;
    color: #cbd5e1;
-   margin: 0.4em 0 0;
-
-   /*Make the text fade in and slide up when the mouse hovers over the design card */
-   opacity: 0;
-   max-height: 0;
-   transform: translateY(8px);
-   transition: opacity 0.3s ease, transform 0.3s ease, max-height 0.3s ease;
+   margin: 0;
 }
 
-.design-card:hover .design-overlay p,
-.design-card:focus-within .design-overlay p {
+.design-card:hover .design-overlay,
+.design-card:focus-within .design-overlay {
    opacity: 1;
-   max-height: 40px;
    transform: translateY(0);
+}
+
+@media (hover: none) {
+   .design-overlay {
+      opacity: 1;
+      transform: translateY(0);
+   }
 }
 
 .slide-prev,
@@ -900,6 +898,30 @@ body {
    color: #f1f5f9;
    font-family: "Google Sans Code", monospace;
    font-size: 0.75rem;
+}
+
+.slide-prev,
+.slide-next,
+.slide-counter {
+   opacity: 0;
+   transition: opacity 0.3s ease, background 0.2s ease;
+}
+
+.design-card:hover .slide-prev,
+.design-card:hover .slide-next,
+.design-card:hover .slide-counter,
+.design-card:focus-within .slide-prev,
+.design-card:focus-within .slide-next,
+.design-card:focus-within .slide-counter {
+   opacity: 1;
+}
+
+@media (hover: none) {
+   .slide-prev,
+   .slide-next,
+   .slide-counter {
+      opacity: 1;
+   }
 }
 
 /* CONTACT SECTION */

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function DesignCard({ title, category, image, images, ratio }) {
+export default function DesignCard({ description, image, images, ratio }) {
     const slides = images || [image];
     const [current, setCurrent] = useState(0);
 
@@ -14,11 +14,10 @@ export default function DesignCard({ title, category, image, images, ratio }) {
 
     return (
         <div className="design-card" style={{ aspectRatio: ratio }}>
-            <img src={slides[current]} alt={title} />
+            <img src={slides[current]} alt={description} />
 
             <div className="design-overlay">
-                <h3>{title}</h3>
-                <p>{category}</p>
+                <p>{description}</p>
             </div>
 
             {slides.length > 1 && (

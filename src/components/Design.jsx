@@ -21,6 +21,12 @@ const typography = Object.values(
         import: "default"
     })
 );
+const flowerbloom = Object.values(
+    import.meta.glob("../images/design/motion/*.webp", {
+        eager: true,
+        import: "default"
+    })
+);
 
 export default function Design() {
     return (
@@ -44,15 +50,13 @@ export default function Design() {
 
                 <div className="design-column">
                     <DesignCard
-                        title="Lollapalooza"
-                        category="DES208 / typography poster studies"
+                        description="DES208 / typography poster studies"
                         images={typography}
                         ratio="10 / 16"
                     />
 
                     <DesignCard
-                        title="The Neighbourhood"
-                        category="Personal / Graphic Design"
+                        description="Personal / graphic design"
                         image={noImg}
                         ratio="3 / 4"
                     />
@@ -60,15 +64,13 @@ export default function Design() {
 
                 <div className="design-column">
                     <DesignCard
-                        title="Selected Photography"
-                        category="DES160 / Photography"
+                        description="DES160 / selected photography"
                         images={photography}
                         ratio="4 / 3"
                     />
 
                     <DesignCard
-                        title="Logo in Motion"
-                        category="Personal / Creative Coding"
+                        description="Personal / creative coding"
                         image={noImg}
                         ratio="1 / 1"
                     />
@@ -76,16 +78,14 @@ export default function Design() {
 
                 <div className="design-column">
                     <DesignCard
-                        title="Game of Life"
-                        category="DES255 / computational design poster series"
+                        description="DES255 / game of life poster series"
                         images={gameoflife}
                         ratio="10 / 16"
                     />
 
                     <DesignCard
-                        title="Flower Bloom"
-                        category="DES150 / Motion Design"
-                        image={noImg}
+                        description="DES150 / motion design"
+                        images={flowerbloom}
                         ratio="1 / 1"
                     />
                 </div>
