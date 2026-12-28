@@ -3,13 +3,13 @@ export default function About() {
     return (
         <section id="about" className="about">
 
-        <h2 className="section-heading"><span className="section-number">01 / </span> About Me </h2>
+        <h2 className="section-heading"><span className="section-number">01 / </span> About Me</h2>
 
         <div className="about-intro">
             <div className="about-text">
-            <p>Welcome to my site! I'm Noah, a Sophomore at the <span className="bold">University of Illinois Chicago</span> majoring in <span className="bold">Computer Science + Design.</span> </p>
-            <p>Recently I’ve been exploring the worlds of <span className="bold">frontend development</span> & <span className="bold">web design</span>, building things with Figma, React, HTML, CSS, and JavaScript. I'm also a product designer on the founding team for the UIC Chapter of Hack4Impact, a student organization dedicated to using technology for social good. I’m always looking for opportunities to build new skills, meet new people, and explore new technologies.</p>
-            <p>Outside of my studies, you can catch me working out, exploring the city, or pursuing my creative interests! I'm drawn to digital art, graphic design, and I've recently been interested in photography.</p>
+            <p>Welcome to my site! I'm Noah, a Sophomore at the <span className="bold">University of Illinois Chicago</span> studying <span className="bold">Computer Science + Design.</span> </p>
+            <p>Recently I’ve been exploring the worlds of <span className="bold">frontend development</span> & <span className="bold">web design</span>, building things with Figma, React, HTML, CSS, and JavaScript. I'm also a <span className="bold">product designer</span> on the founding team for the UIC Chapter of Hack4Impact, where I get to work with other students to use technology for social good. I'm always looking for opportunities to expand my creative horizons, meet new people, and grow as both a designer and developer.</p>
+            <p>Beyond my studies, I really enjoy working out, exploring the city, and pursuing my creative interests. I'm drawn to all things digital media and I've recently been explopring photography.</p>
             </div>
 
             <div className="about-photo">
@@ -28,21 +28,19 @@ export default function About() {
                         <p className="school-name">University of Illinois Chicago</p>
                         <p className="degree">B.S. in Computer Science + Design</p>
                         <p className="minor">Minor in Business Analytics </p>
-                        <p className="expected-grad">✦ Expected: 2029 ✦ 4.0 GPA</p>
+                        <p className="expected-grad">2025–2029 ✦ 4.0 GPA</p>
 
-                        <p className="honors">Honors</p>
-                        <div className="school-detail-tags">
-                            <span>Honors College</span>
-                            <span>Chancellor's Fellows Scholar</span>
-                            <span>Wentcher Scholar</span>
+                        <p className="honors">Honors / Achivements</p>
+                        <div className="school-details">
+                            <p>Honors College </p>
+                            <p>Chancellor's Fellows Scholar</p>
+                            <p>Wentcher Scholar</p>
                         </div>
 
                         <p className="involvement">Involvement</p>
                         <div className="school-involvement">
-                            <div className="school-detail-tags">
-                                <span>ACM Web Dev SIG </span>
-                                <span>AASIA</span>
-                                <span>Hack4Impact UIC </span>
+                            <div className="school-details">
+                                <p>ACM Web Dev SIG • AASIA • Hack4Impact </p>
                             </div>
                         </div>
                     </div>
@@ -53,7 +51,7 @@ export default function About() {
             <div className="skills-section">
 
                 <div className="subsection-heading">
-                    <h3>SKILLS & TOOLS</h3>
+                    <h3>SKILLS / TOOLS</h3>
                 </div>
 
                 <div className="skills-grid">

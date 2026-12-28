@@ -6,7 +6,7 @@ import noImg from "../images/noimage.png";
 export default function Projects() {
     return (
         <section id="projects" className="projects">
-            <h2 className="section-heading"> <span className="section-number">03 / </span> Top Projects </h2>
+            <h2 className="section-heading"> <span className="section-number">03 / </span> Projects </h2>
 
             <p className="section-subheading"> A mix of highlighted experiences, coursework, and personal projects I have worked on.</p>
 
@@ -17,15 +17,15 @@ export default function Projects() {
             <div className="projects-grid"> 
                 <ProjectCard
                     title="Olive - iOS"
-                    description="AI-powered iOS nutrition assistant designed to help users navigate dietary restrictions."
+                    description="AI-powered nutrition assistant designed to help people with navigating dietary restrictions."
                     image={oliveImg}
-                    tags={["SwiftUI", "Figma", "AI", "App Design"]}
-                    link="#"
+                    tags={["SwiftUI", "Figma", "AI", "Mobile Design"]}
+                    link="https://github.com/nnolmos1/OliveIOS"
                 />
 
                 <ProjectCard
                     title="Erie House Website"
-                    description="Website revamp project for Erie Neighborhood House, a Chicago nonprofit organization."
+                    description="Website redesign project for Erie Neighborhood House, a Chicago nonprofit organization."
                     image={noImg}
                     tags={["Product Design", "UX Research", "Web Design", "Wordpress" ]}
                     link="#"
@@ -41,27 +41,27 @@ export default function Projects() {
                 /> */}
 
                 <ProjectCard
-                    title="InsureLit"
+                    title="InsureLit - iOS"
                     description="Health & insurance literacy app designed to help users navigate the complexities of healthcare."
                     image={insurelitImg}
-                    tags={["Figma", "UI/UX", "SwiftUI", "App Design"]}
-                    link="#"
+                    tags={["SwiftUI", "UI/UX", "Figma", "Mobile Design"]}
+                    link="https://github.com/ishaanvi862/HealthLiteracyApp"
                 />
 
                 <ProjectCard
                     title="Personal Website"
                     description="Designed my own website in Figma and built it from scratch using HTML, CSS, JavaScript, and React. More updates to come!!"
                     image={noImg}
-                    tags={["Figma", "Web Design", "React"]}
+                    tags={["Figma", "React", "Web Design", "Frontend Development"]}
                     link="#"
                 />
 
                 <ProjectCard
                     title="ClubConnect"
-                    description="React-based dashboard helping UIC students discover, organize, and track campus clubs and activities. My role was largely frontend focused."
+                    description="React-based dashboard helping UIC students discover, organize, and track campus clubs and activities."
                     image={noImg}
                     tags={["Web Development", "React", "Figma"]}
-                    link="#"
+                    link="https://github.com/SIG-WebDev-Fall-2026/ClubConnect"
                 />
 
                 {/* <ProjectCard

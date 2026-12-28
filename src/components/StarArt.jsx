@@ -67,8 +67,8 @@ export default function StarArt() {
 
                 let t = p.millis() * 0.0015;
 
-                p.drawingContext.shadowBlur = 5;
-                p.drawingContext.shadowColor = "rgba(241, 245, 249, 0.7)";
+                // p.drawingContext.shadowBlur = 5;
+                // p.drawingContext.shadowColor = "rgba(241, 245, 249, 0.7)";
 
                 const starColor = getComputedStyle(document.documentElement)
     .getPropertyValue("--text").trim();

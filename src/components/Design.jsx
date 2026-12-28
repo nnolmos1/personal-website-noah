@@ -38,8 +38,7 @@ export default function Design() {
             </h2>
 
             <p className="section-subheading">
-                A collection of my explorations in visual design,
-                typography, photography, and creative coding.
+                A collection of design works across typography, photography, graphic design, and more.
             </p>
 
             <div className="heading-divider">
@@ -70,8 +69,8 @@ export default function Design() {
                     />
 
                     <DesignCard
-                        description="Personal / creative coding"
-                        image={noImg}
+                        description="DES255 / interactive logo study"
+                        embed="YOUR_EMBED_URL"
                         ratio="1 / 1"
                     />
                 </div>

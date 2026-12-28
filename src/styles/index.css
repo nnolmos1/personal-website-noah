@@ -5,12 +5,13 @@
 
 :root {
    --text: #f1f5f9;
-   --muted: #94a3b8;
+   /* --muted: #94a3b8; */
+      --muted: #90a6c3;
    --inverse-text: #1a1a1a;
 
-   --bg-start: #151515;
-   --bg-end: #090e18;
-   --surface: #101722;
+   --bg-start: #090e18;
+   --bg-end: #151515;
+   --surface:  rgba(27, 28, 30, 0.25);
    --card: rgba(9, 14, 24, 0.28);
    --navbar: rgba(27, 28, 30, 0.25);
    --border: rgba(241, 245, 249, 0.25);
@@ -60,11 +61,10 @@ body {
 /* NAVBAR */
 
  .navbar {
-   display: flex;
-   flex-direction: row;
-   justify-content: space-between;
+   display: grid;
+   grid-template-columns: 1fr auto 1fr;
    align-items: center;
-   padding: 1.25em max(5%, calc((100% - 1100px) / 2));
+   padding: 1.25em max(5%, calc((100% - 1050px) / 2));
 
    position: sticky; /* Makes the navbar stick to the top of the page */
    top: 0; /* Position it at the top */
@@ -76,22 +76,47 @@ body {
    border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
    box-shadow: 0 4px 20px color-mix(in srgb, var(--surface) 15%, transparent);
  }
+ 
 
  #hero-link {
-   font-size: 1.5em;
+   font-size: 1.25em;
    font-weight: 400;
+   letter-spacing: 0.04em;
+   justify-self: start;
  }
 
  .nav-links { 
    display: flex;
    gap: 1.5em;
    align-items: center;
+   justify-self: center;
 }
 
 .navbar a {
-   font-family: 'Google Sans Code', monospace;
+   font-family: 'Noto Sans Mono', monospace;
    color: var(--text);
    text-decoration: none;
+}
+
+.nav-links a {
+   position: relative;
+}
+
+.nav-links a::after {
+   content: "";
+   position: absolute;
+   bottom: -6px;
+   left: 0;
+   width: 100%;
+   height: 1.5px;
+   background: var(--muted);
+   transform: scaleX(0);
+   transform-origin: left;
+   transition: transform 0.3s ease;
+}
+
+.nav-links a.active::after {
+   transform: scaleX(1);
 }
 
 .hamburger {
@@ -113,6 +138,7 @@ body {
    padding: 0;
    display: flex;
    align-items: center;
+   justify-self: end;
 }
 
 .sun-core,
@@ -167,8 +193,8 @@ body {
       linear-gradient(var(--text) 1px, transparent 1px),
       linear-gradient(90deg, var(--text) 1px, transparent 1px);
    background-size: 40px 40px;
-   opacity: 0.08;
-   mask-image: radial-gradient(ellipse, black 10%, transparent 75%);
+   opacity: 0.15;
+   mask-image: radial-gradient(ellipse, black 10%, transparent 85%);
    pointer-events: none;
    z-index: -1;
 }
@@ -209,12 +235,37 @@ body {
 }
 
 #hero-description {
-   font-family: 'Google Sans Code', sans-serif;
-   font-size: 1rem;
+   font-family: 'Noto Sans Mono', sans-serif;
+   font-size: 1.25rem;
    color: var(--text);
    margin: 0;
    letter-spacing: 0.04em;
+   margin-bottom: 0.5em;
+}
+
+#hero-subdescription {
+   font-family: 'Noto Sans Mono', sans-serif;
+   font-size: 1rem;
+   color: var(--muted);
+   margin: 0;
+   letter-spacing: 0.04em;
    margin-bottom: 1em;
+}
+
+.typing-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: var(--text);
+    margin-left: 4px;
+    vertical-align: text-bottom;
+    animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
 }
 
 #hero-btns {
@@ -224,12 +275,12 @@ body {
 }
 
 .btn {
-   font-family: 'Google Sans Code', monospace;
+   font-family: 'Noto Sans Mono', monospace;
    font-size: 1rem;
    font-weight: 500;
    margin: 0;
    letter-spacing: 0.04em;
-   padding: 0.875em 1.25em;
+   padding: 0.75em 1em;
    background-color: transparent;
    border-radius: 8px;
    cursor: pointer;
@@ -243,7 +294,7 @@ body {
 }
 
 #herobtn2 {
-   border: 1.5px solid var(--text);
+   border: 1px solid var(--text);
    color: var(--text);
 }
 
@@ -278,16 +329,26 @@ body {
    overflow: hidden;
    width: 100%;
    max-width: 550px;
-   animation: float 5s ease-in-out infinite;
+   animation: float 5s ease-in-out infinite,
+           star-pulse 4s ease-in-out infinite;
 }
 
 @keyframes float {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-15px);
-    }
+   0%, 100% {
+      transform: translateY(0);
+   }
+   50% {
+      transform: translateY(-15px);
+   }
+}
+
+@keyframes star-pulse {
+   0%, 100% {
+      opacity: 1;
+   }
+   50% {
+      opacity: 0.5;
+   }
 }
 
 .star-art canvas {
@@ -298,14 +359,14 @@ body {
 }
 
 .scroll-arrow {
-    position: absolute;
-    bottom: 0.25em;
-    left: 50%;
-    transform: translateX(-50%);
-    color: var(--text);
-    font-size: 1.5rem;
-    text-decoration: none;
-    animation: scroll-bounce 2s ease-in-out infinite;
+   position: absolute;
+   bottom: 0.25em;
+   left: 50%;
+   transform: translateX(-50%);
+   color: var(--text);
+   font-size: 1.5rem;
+   text-decoration: none;
+   animation: scroll-bounce 2s ease-in-out infinite;
 }
 
 @keyframes scroll-bounce {
@@ -324,7 +385,7 @@ body {
 .about {
    width: min(1050px, 90%); /* Set a maximum width of 1000px or 90% of the viewport width, whichever is smaller */
    margin: 0 auto;
-   padding: 5em 0 0;
+   padding: 5em 0 0 0;
 }
 
 .section-heading {
@@ -337,7 +398,7 @@ body {
 }
 
 .section-number {
-   font-family: 'Google Sans Code', monospace;
+   font-family: 'Noto Sans Mono', monospace;
    color: var(--muted);
    font-weight: 400;
    font-size: 1.25rem;
@@ -357,7 +418,7 @@ body {
 
 .about-text p {
    font-family: 'DM Sans', sans-serif;
-   font-size: 1rem;
+   font-size: 1.0625rem;
    line-height: 1.6;
    color: color-mix(in srgb, var(--text) 62%, var(--muted));
    margin-top: 0;
@@ -392,14 +453,19 @@ body {
    align-items: center;
    gap: 1em;
    margin-top: 0;
+
+   border-bottom: 1.5px solid var(--border);
+   padding-bottom: 0.75em;
+   margin-bottom: 1.5em;
 }
 
 .subsection-heading h3 {
-   font-family: 'Google Sans Code', monospace;
+   font-family: 'Noto Sans Mono', monospace;
    font-size: 1.5rem;
-   letter-spacing: 0.05em;
+   letter-spacing: 0.04em;
    font-weight:500;
    color: var(--muted);
+   margin: 0;
 }
 
 .heading-line {
@@ -451,15 +517,16 @@ body {
    margin: 1em 0 0.5em 0;
 }
 
-.school-detail-tags {
-   display: flex;
-   flex-wrap: wrap;
-   gap: 0.75em;
-   margin-bottom: 1em;
+.school-details {
+   margin: 1em 0;
+   color: var(--muted);
+}
+.school-details p {
+   margin: 0.5em 0;
 }
 
-.school-detail-tags span {
-   font-family: 'Google Sans Code', monospace;
+/* .school-detail-tags span {
+   font-family: 'Noto Sans Mono', monospace;
    font-size: 0.8rem;
    color: var(--muted);
    border: 1.75px solid var(--border);
@@ -467,9 +534,9 @@ body {
    border-radius: 4px;
    background: var(--card);
    transition: transform 0.2s ease-in-out, color 0.2s ease-in-out;
-}
+} */
 
-.school-detail-tags span:hover {
+/* .school-detail-tags span:hover {
    transform: translateY(-4px);
    color: var(--text);
 }
@@ -477,7 +544,7 @@ body {
 .school-involvement > span {
    display: block;
    margin-bottom: 0.75em;
-}
+} */
 
 /*SKILLS */
 .skill-card {
@@ -517,7 +584,7 @@ body {
 }
 
 .skill-tags span {
-   font-family: 'Google Sans Code', monospace;
+   font-family: 'Noto Sans Mono', monospace;
    font-size: 0.8rem;
    color: var(--muted);
    border: 1.75px solid var(--border);
@@ -547,7 +614,7 @@ body {
    font-family: 'DM Sans', sans-serif;
    font-size: 1.125rem;
    letter-spacing: 0.04em;
-   margin: 1em 0 4em 0;
+   margin: 1em 0 2.5em 0;
    max-width: 50vw;
 }
 
@@ -631,8 +698,8 @@ body {
 }
 
 .experience-card-date {
-   font-family: 'Google Sans Code', monospace;
-   font-size: 0.75rem;
+   font-family: 'Noto Sans Mono', monospace;
+   font-size: 0.875rem;
    letter-spacing: 0.04em;
    color: var(--muted);
    margin: 0.25em 0;
@@ -646,7 +713,7 @@ body {
 }
 
 .experience-role {
-   font-family: 'Google Sans Code', monospace;
+   font-family: 'Noto Sans Mono', monospace;
    font-size: 1rem;
    letter-spacing: 0.02em;
    margin: 0 0 1em 0;
@@ -656,7 +723,7 @@ body {
 
 .experience-description {
    font-family: 'DM Sans', sans-serif;
-   font-size: 0.875rem;
+   font-size: 1rem;
    margin: 0;
    color: var(--muted);
    max-width: 600px;
@@ -672,8 +739,8 @@ body {
 }
 
 .experience-tags span {
-   font-family: 'Google Sans Code', monospace;
-   font-size: 0.8rem;
+   font-family: 'Noto Sans Mono', monospace;
+   font-size: 0.875rem;
    color: var(--muted);
    border: 1.75px solid var(--border);
    padding: 0.6em 1.2em;
@@ -699,8 +766,8 @@ body {
 .divider-line {
    width: 100%;
    height: 2px;
-   background: linear-gradient(to right, var(--muted), transparent);
-   margin: 0;
+   background: var(--border);
+   margin: 0.25em 0 0 0;
 }
 
 .divider-star {
@@ -738,6 +805,12 @@ body {
    display: block;
    border-top-left-radius: 8px;
    border-top-right-radius: 8px;
+   opacity: 0.4;
+   transition: opacity 0.3s ease;
+}
+
+.project-card:hover .project-image {
+   opacity: 0.85;
 }
 
 .project-card h3 {
@@ -749,6 +822,8 @@ body {
 .project-description {
    font-family: 'DM Sans', sans-serif;
    color: var(--muted);
+   margin: 0.5em 0 1em 0;
+   font-size: 1rem;
 }
 
 .project-tags {
@@ -759,7 +834,7 @@ body {
 }
 
 .project-tags span {
-   font-family: 'Google Sans Code', monospace;
+   font-family: 'Noto Sans Mono', monospace;
    font-size: 0.8rem;
    color: var(--muted);
    border: 1.75px solid var(--border);
@@ -768,7 +843,8 @@ body {
 }
 
 .project-link {
-   font-family: 'Google Sans Code', monospace;
+   font-family: 'Noto Sans Mono', monospace;
+   font-size: 0.875rem;
    color: var(--text);
    text-decoration: none;
    margin-top: auto;
@@ -835,7 +911,7 @@ body {
 }
 
 .design-overlay p {
-   font-family: "Google Sans Code", monospace;
+   font-family: "Noto Sans Mono", monospace;
    font-size: 0.75rem;
    color: #cbd5e1;
    margin: 0;
@@ -896,7 +972,7 @@ body {
    backdrop-filter: blur(8px);
    border-radius: 4px;
    color: #f1f5f9;
-   font-family: "Google Sans Code", monospace;
+   font-family: "Noto Sans Mono", monospace;
    font-size: 0.75rem;
 }
 
@@ -976,7 +1052,6 @@ body {
 .contact-icons svg {
    font-size: 2rem;
    color: var(--text);
-   margin-top: 0.5em;
 }
 .contact-top {
    display: flex;
@@ -997,7 +1072,7 @@ body {
 /* FOOTER SECTION */
 
 .footer-text {
-   font-family: 'Google Sans Code', monospace;
+   font-family: 'Noto Sans Mono', monospace;
    font-size: 0.875rem;
    letter-spacing: 0.04em;
    color: var(--muted);
@@ -1027,6 +1102,11 @@ body {
    .hamburger {
       display: block;
    }
+
+   .navbar {
+      display: flex;
+      justify-content: space-between;
+   }  
 
    .nav-links {
       display: none;
@@ -1062,6 +1142,23 @@ body {
       width: 100%;
    }
 
+   #hero-btns .btn {
+      font-size: 0.8rem;
+      padding: 0.75em 1em;
+   }
+
+   #hero-btns {
+      gap: 0.75em;
+   }
+
+   #hero-socials svg {
+      font-size: 1.5rem;
+   }
+
+   #hero-socials {
+      gap: 1.25em;
+   }
+
    .about {
       padding: 0;
    }
@@ -1069,10 +1166,31 @@ body {
    .about-intro {
       flex-direction: column-reverse;
       align-items: center;
+      gap: 1.25em;
    }
 
    .about-photo img {
       width: 200px; /* Adjust the width for smaller screens */
+      margin: 0;
+   }
+
+   .about-details {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5em;
+      margin-top: 2em;
+   }
+
+   .subsection-heading h3 {
+      font-size: 1.25rem;
+   }
+
+   .skill-tags span {
+      font-size: 0.75rem;
+      padding: 0.5em 0.8em;
+   }
+
+   .skill-card {
+      margin-bottom: 1.5em;
    }
 
    .school-name {

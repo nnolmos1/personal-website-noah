@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function DesignCard({ description, image, images, ratio }) {
+export default function DesignCard({ description, image, images, ratio, embed }) {
     const slides = images || [image];
     const [current, setCurrent] = useState(0);
 
@@ -14,8 +14,16 @@ export default function DesignCard({ description, image, images, ratio }) {
 
     return (
         <div className="design-card" style={{ aspectRatio: ratio }}>
-            <img src={slides[current]} alt={description} />
-
+            {embed ? (
+                <iframe
+                    src={embed}
+                    title={description}
+                    loading="lazy"
+                    allow="autoplay"
+                />
+            ) : (
+                <img src={slides[current]} alt={description} />
+            )}
             <div className="design-overlay">
                 <p>{description}</p>
             </div>
