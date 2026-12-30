@@ -27,7 +27,16 @@
    --card: rgba(255, 255, 255, 0.4);
    --navbar: rgba(255, 255, 255, 0.65);
 
-   --border: rgba(17, 24, 39, 0.25);
+   --border: rgba(17, 24, 39, 0.45);
+}
+
+[data-theme="light"] .skill-tags span,
+[data-theme="light"] .project-tags span,
+[data-theme="light"] .experience-tags span {
+   background: #182438;
+   color: #f1f5f9;
+   border-color: #182438;
+   font-weight: 500;
 }
 
 {/* Smoother dark/light background transition*/}
@@ -194,16 +203,16 @@ body {
       linear-gradient(90deg, var(--text) 1px, transparent 1px);
    background-size: 40px 40px;
    opacity: 0.15;
-   mask-image: radial-gradient(ellipse, black 10%, transparent 85%);
+   mask-image: radial-gradient(ellipse, black 10%, transparent 75%);
    pointer-events: none;
    z-index: -1;
 }
 
 #hero-left {
    margin: 0;
-   max-width: 500px;
+   max-width: 60%;
    width: 100%;
-   flex: 1;
+   flex: 1.2;
    min-width: 0;
 }
 
@@ -217,7 +226,7 @@ body {
 
 #hero-heading {
    font-family: 'DM Sans', sans-serif;
-   font-size: 1.5rem;
+   font-size: 2rem;
    color: var(--text);
    margin: 0;
    letter-spacing: 0.1em;
@@ -226,26 +235,24 @@ body {
 
 #hero-name {
    font-family: 'DM Sans', sans-serif;
-   font-size: clamp(4rem, 8vw, 7rem);
+   font-size: clamp(4rem, 8vw, 8rem);
    color: var(--text);
    margin: 0;
-   letter-spacing: 0em;
-   margin-bottom: 0.1em;
-   font-weight: 600;
+   letter-spacing: 0.02em;
+   font-weight: 700;
 }
 
 #hero-description {
    font-family: 'Noto Sans Mono', sans-serif;
-   font-size: 1.25rem;
+   font-size: 1.375rem;
    color: var(--text);
    margin: 0;
-   letter-spacing: 0.04em;
    margin-bottom: 0.5em;
 }
 
 #hero-subdescription {
-   font-family: 'Noto Sans Mono', sans-serif;
-   font-size: 1rem;
+   font-family: 'DM Sans', sans-serif;
+   font-size: 1.125rem;
    color: var(--muted);
    margin: 0;
    letter-spacing: 0.04em;
@@ -400,7 +407,7 @@ body {
 .section-number {
    font-family: 'Noto Sans Mono', monospace;
    color: var(--muted);
-   font-weight: 400;
+   font-weight: 00;
    font-size: 1.25rem;
 }
 
@@ -463,8 +470,8 @@ body {
    font-family: 'Noto Sans Mono', monospace;
    font-size: 1.5rem;
    letter-spacing: 0.04em;
-   font-weight:500;
-   color: var(--muted);
+   font-weight: 500;
+   color: var(--text);
    margin: 0;
 }
 
@@ -518,11 +525,11 @@ body {
 }
 
 .school-details {
-   margin: 1em 0;
+   margin: 0;
    color: var(--muted);
 }
 .school-details p {
-   margin: 0.5em 0;
+   margin: 0;
 }
 
 /* .school-detail-tags span {
@@ -578,28 +585,46 @@ body {
    display: flex;
    flex-wrap: wrap;
    gap: 0.75em;
-   margin-bottom: 1em;
    max-width: 700px;
    width: 100%;
 }
 
-.skill-tags span {
+.skill-tags span,
+.experience-tags span,
+.project-tags span {
    font-family: 'Noto Sans Mono', monospace;
-   font-size: 0.8rem;
    color: var(--muted);
    border: 1.75px solid var(--border);
    padding: 0.6em 1.2em;
-   border-radius: 4px; 
-   background: var(--card);
+   border-radius: 4px;
    transition: transform 0.2s ease-in-out, color 0.2s ease-in-out;
-
 }
 
-.skill-tags span:hover {
+.skill-tags span,
+.project-tags span {
+   font-size: 0.8rem;
+}
+
+.experience-tags span {
+   font-size: 0.875rem;
+}
+
+.skill-tags span {
+   background: var(--card);
+}
+
+.skill-tags span:hover,
+.experience-tags span:hover,
+.project-tags span:hover {
    transform: translateY(-4px);
    color: var(--text);
 }
 
+[data-theme="light"] .skill-tags span:hover,
+[data-theme="light"] .experience-tags span:hover,
+[data-theme="light"] .project-tags span:hover {
+   color: var(--inverse-text);
+}
 
 /* EXPERIENCE SECTION */
 
@@ -716,9 +741,8 @@ body {
    font-family: 'Noto Sans Mono', monospace;
    font-size: 1rem;
    letter-spacing: 0.02em;
-   margin: 0 0 1em 0;
+   margin: 0 0 0.5em 0.25em;
    font-weight: 500;
-   font-style: italic;
 }
 
 .experience-description {
@@ -738,21 +762,12 @@ body {
    width: 100%;
 }
 
-.experience-tags span {
-   font-family: 'Noto Sans Mono', monospace;
-   font-size: 0.875rem;
-   color: var(--muted);
-   border: 1.75px solid var(--border);
-   padding: 0.6em 1.2em;
-   border-radius: 4px; 
-}
-
 /* PROJECTS SECTION */
 
 .projects {
    width: min(1050px, 90%); 
    margin: 0 auto;
-   padding: 5em 0;
+   padding: 5em 0 0 0;
 }
 
 .heading-divider {
@@ -833,15 +848,6 @@ body {
    margin: 0 0 1.5em 0;
 }
 
-.project-tags span {
-   font-family: 'Noto Sans Mono', monospace;
-   font-size: 0.8rem;
-   color: var(--muted);
-   border: 1.75px solid var(--border);
-   padding: 0.6em 1.2em;
-   border-radius: 4px;
-}
-
 .project-link {
    font-family: 'Noto Sans Mono', monospace;
    font-size: 0.875rem;
@@ -890,6 +896,17 @@ body {
    object-fit: cover;
 }
 
+.design-card iframe {
+   display: block;
+   width: 100%;
+   height: 100%;
+   border: none;
+
+   position: absolute;
+   top: -42px;
+   height: calc(100% + 50px);
+}
+
 .design-overlay {
    position: absolute;
    bottom: 0;
@@ -908,6 +925,7 @@ body {
    opacity: 0;
    transform: translateY(8px);
    transition: opacity 0.3s ease, transform 0.3s ease;
+   pointer-events: none;
 }
 
 .design-overlay p {

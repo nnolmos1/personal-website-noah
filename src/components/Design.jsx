@@ -34,7 +34,7 @@ export default function Design() {
 
             <h2 className="section-heading">
                 <span className="section-number">04 / </span>
-                Design Archive
+                Design
             </h2>
 
             <p className="section-subheading">
@@ -70,7 +70,7 @@ export default function Design() {
 
                     <DesignCard
                         description="DES255 / interactive logo study"
-                        embed="YOUR_EMBED_URL"
+                        embed="https://editor.p5js.org/nolmo/embed/cA1mPLcY2"
                         ratio="1 / 1"
                     />
                 </div>

@@ -28,7 +28,7 @@ export default function Experience() {
                 <ExperienceCard 
                     date="JUN 2026 – AUG 2026"
                     title="Everyone Can Code"
-                    role="IOS DESIGNER & DEVELOPER"
+                    role="APP DESIGNER & DEVELOPER"
                     description="Prototyed an AI nutrition assistant app for iOS, designed around accessibility and dietary needs."
                     tags={["SwiftUI", "Figma", "UI/UX", "AI"]}
                 />
@@ -41,7 +41,7 @@ export default function Experience() {
                 <ExperienceCard 
                     date="JUN 2025 – AUG 2025"
                     title="Discovery Partners Institute"
-                    role="IOS APP DESIGNER"
+                    role="APP DESIGNER & DEVELOPER"
                     description="Prototyped a health & insurance literacy app, and pitched it at Apple Michigan Ave as finalists in the 2025 Everyone Can Code Competition!"
                     tags={["SwiftUI", "Figma", "UI/UX"]}
                 />

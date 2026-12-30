@@ -13,7 +13,7 @@ export default function Hero() {
                 <h2 id="hero-heading"> HI, I'M </h2>
                 <h2 id="hero-name"> Noah! </h2>
                 <p id="hero-description"> <Typewriter /> </p>
-                <p id="hero-subdescription"> Chicago, IL • learning & building </p>
+                <p id="hero-subdescription"> Chicago, IL • Aligning Code & Creativity </p>
 
                 <div id="hero-btns">
                     <a id="herobtn1" className="btn" href="#projects">View My Work <HiMiniArrowTurnRightDown /></a>
