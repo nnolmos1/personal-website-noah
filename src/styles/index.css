@@ -58,8 +58,13 @@ html {
 
 @media (prefers-reduced-motion: no-preference) {
    [data-reveal-state="pending"]:not(:focus-within) {
-      opacity: 0;
       transform: translateY(30px);
+   }
+
+   [data-reveal-state="pending"]:not(:focus-within):not(.experience-item, .project-card, .design-card),
+   .experience-item[data-reveal-state="pending"]:not(:focus-within) :is(.timeline-star, .experience-card > *),
+   :is(.project-card, .design-card)[data-reveal-state="pending"]:not(:focus-within) > * {
+      opacity: 0;
    }
 
    [data-reveal-state="visible"]:not(:focus-within) {
@@ -67,14 +72,35 @@ html {
                   transform 750ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
       transition-delay: var(--reveal-delay, 0ms);
    }
+
+   /* Fade card contents while the moving card surfaces stay opaque. */
+   .experience-item[data-reveal-state="visible"] :is(.timeline-star, .experience-card > *),
+   :is(.project-card, .design-card)[data-reveal-state="visible"] > * {
+      animation: card-content-reveal 750ms cubic-bezier(0.25, 0.46, 0.45, 0.94)
+                 var(--reveal-delay, 0ms) backwards;
+   }
+
+   .experience-item[data-reveal-state="visible"]:focus-within :is(.timeline-star, .experience-card > *),
+   :is(.project-card, .design-card)[data-reveal-state="visible"]:focus-within > * {
+      animation-delay: 0ms;
+      animation-duration: 0ms;
+   }
+
+   @keyframes card-content-reveal {
+      from { opacity: 0; }
+   }
 }
 
 body {
+   --page-gradient: linear-gradient(115deg, var(--bg-start) 30%, var(--bg-end) 100%);
+   --card-fill: color-mix(in srgb, var(--bg-start), var(--bg-end) 35%);
+
    margin: 0;
    min-height: 100vh;
    font-family: 'DM Sans', sans-serif;
    color: var(--text);
-   background: linear-gradient(115deg, var(--bg-start) 30%, var(--bg-end) 100%);   background-attachment: fixed;
+   background: var(--page-gradient);
+   background-attachment: fixed;
    background-repeat: repeat;
    transition: color 0.5s ease;
 }
@@ -95,7 +121,7 @@ body {
 }
 
 [data-theme="light"] .starfield {
-   opacity: 0.9;
+   opacity: 0.5;
 }
 
 .starfield-particle {
@@ -148,9 +174,13 @@ body {
    top: 0; /* Position it at the top */
    z-index: 1000;
 
-   background: var(--navbar);
-   backdrop-filter: blur(12px);
+   background:
+      linear-gradient(var(--navbar), var(--navbar)),
+      linear-gradient(115deg,
+         color-mix(in srgb, var(--bg-start) 95%, transparent) 30%,
+         color-mix(in srgb, var(--bg-end) 95%, transparent)) fixed;
    -webkit-backdrop-filter: blur(12px);
+   backdrop-filter: blur(12px);
    border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
    box-shadow: 0 4px 20px color-mix(in srgb, var(--surface) 15%, transparent);
  }
@@ -444,7 +474,7 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
    /* One entrance sequence, starting when the hero and navbar mount. */
-   .navbar,
+   .navbar > :not(.nav-links),
    #hero-heading,
    #hero-name > span,
    #hero-right,
@@ -494,6 +524,12 @@ body {
    @keyframes hero-name-in {
       from { transform: translateY(100%); }
       to { transform: translateY(0); }
+   }
+}
+
+@media (prefers-reduced-motion: no-preference) and (width > 768px) {
+   .navbar > .nav-links {
+      animation: hero-fade-in 850ms cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
    }
 }
 
@@ -850,13 +886,13 @@ body {
    width: 100%;
    padding: 1.5rem 2rem;
    border-radius: 0.75rem;
-   background: var(--card);
+   background-color: var(--card-fill);
    transition: border-color 180ms ease, background-color 180ms ease;
 }
 
 .experience-card:hover {
    border-color: color-mix(in srgb, var(--text) 48%, transparent);
-   background: color-mix(in srgb, var(--surface) 45%, transparent);
+   background-color: color-mix(in srgb, var(--card-fill), var(--text) 4%);
 }
 
 .experience-card-date {
@@ -941,6 +977,7 @@ body {
    border: 2px solid var(--border);
    border-radius: 8px;
    width: 100%;
+   background-color: var(--card-fill);
 }
 
 .project-card-content {
@@ -1023,7 +1060,7 @@ body {
    position: relative;
    overflow: hidden;
    border-radius: 6px;
-   background: var(--card);
+   background-color: var(--card-fill);
 }
 
 .design-card img {
@@ -1158,7 +1195,7 @@ body {
 /* CONTACT SECTION */
 
 .contact {
-   background: var(--surface);
+   background: linear-gradient(var(--surface), var(--surface)), var(--page-gradient) fixed;
    border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
 
 }
@@ -1272,7 +1309,7 @@ body {
       flex-direction: column;
       gap: 1.5em;
       padding: 2em 5%;
-      background: var(--surface);
+      background: linear-gradient(var(--surface), var(--surface)), var(--page-gradient) fixed;
       border-bottom: 1px solid color-mix(in srgb, var(--text) 15%, transparent);
    }
 
