@@ -13,7 +13,7 @@ export default function DesignCard({ description, image, images, ratio, embed })
     }
 
     return (
-        <div className="design-card" style={{ aspectRatio: ratio }}>
+        <div className="design-card" data-reveal="design" style={{ aspectRatio: ratio }}>
             {embed ? (
                 <iframe
                     src={embed}

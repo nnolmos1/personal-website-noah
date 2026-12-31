@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { HiMiniArrowTurnRightDown } from "react-icons/hi2";
 import { SiGmail } from "react-icons/si";
 import { FaGithub } from "react-icons/fa";
@@ -7,13 +8,17 @@ import Typewriter from "./Typewriter";
 
 
 export default function Hero() {
+    const [descriptionEntering, setDescriptionEntering] = useState(false);
+
     return (
         <div id="hero" className="hero">
             <section id="hero-left">
                 <h2 id="hero-heading"> HI, I'M </h2>
-                <h2 id="hero-name"> Noah! </h2>
-                <p id="hero-description"> <Typewriter /> </p>
-                <p id="hero-subdescription"> Chicago, IL • Aligning Code & Creativity </p>
+                <h2 id="hero-name"><span> Noah! </span></h2>
+                <p id="hero-description" onAnimationStart={(event) => {
+                    if (event.target === event.currentTarget) setDescriptionEntering(true);
+                }}> <Typewriter entranceStarted={descriptionEntering} /> </p>
+                <p id="hero-subdescription"> Based in Chicago, IL</p>
 
                 <div id="hero-btns">
                     <a id="herobtn1" className="btn" href="#projects">View My Work <HiMiniArrowTurnRightDown /></a>

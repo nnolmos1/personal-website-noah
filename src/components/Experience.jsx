@@ -3,11 +3,11 @@ import ExperienceCard from "./ExperienceCard";
 export default function Experience() {
     return (
         <section id="experience" className="experience">
-            <h2 className="section-heading"> <span className="section-number">02 / </span> Experience </h2>
-            <p className="section-subheading"> My journey as a student, so far. </p>
+            <h2 className="section-heading" data-reveal=""> <span className="section-number">02 / </span> Experience </h2>
+            <p className="section-subheading" data-reveal=""> My journey as a student, so far. </p>
 
         <div className="experience-content">
-            <div className="experience-item"> {/* Exp 1 */}
+            <div className="experience-item" data-reveal="experience"> {/* Exp 1 */}
 
 
                 <div className="timeline-star">✦</div>
@@ -21,7 +21,7 @@ export default function Experience() {
                 />
             </div>
 
-            <div className="experience-item"> {/* Exp 2 */}
+            <div className="experience-item" data-reveal="experience"> {/* Exp 2 */}
 
                 <div className="timeline-star">✧</div>
 
@@ -34,7 +34,7 @@ export default function Experience() {
                 />
             </div>
 
-            <div className="experience-item"> {/* Exp 3 */}
+            <div className="experience-item" data-reveal="experience"> {/* Exp 3 */}
 
                 <div className="timeline-star">✧</div>
 
@@ -48,7 +48,7 @@ export default function Experience() {
             </div>
 
 
-            <div className="experience-item"> {/* Exp 4 */}
+            <div className="experience-item" data-reveal="experience"> {/* Exp 4 */}
 
                 <div className="timeline-star">✧</div>
 

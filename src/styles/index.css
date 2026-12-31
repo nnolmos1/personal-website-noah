@@ -36,10 +36,9 @@
    background: #182438;
    color: #f1f5f9;
    border-color: #182438;
-   font-weight: 500;
 }
 
-{/* Smoother dark/light background transition*/}
+/* Smoother dark/light background transition */
 @property --bg-start {
     syntax: "<color>";
     inherits: true;
@@ -57,6 +56,19 @@ html {
    transition: --bg-start 0.5s ease, --bg-end 0.5s ease;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+   [data-reveal-state="pending"]:not(:focus-within) {
+      opacity: 0;
+      transform: translateY(30px);
+   }
+
+   [data-reveal-state="visible"]:not(:focus-within) {
+      transition: opacity 750ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  transform 750ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      transition-delay: var(--reveal-delay, 0ms);
+   }
+}
+
 body {
    margin: 0;
    min-height: 100vh;
@@ -65,6 +77,63 @@ body {
    background: linear-gradient(115deg, var(--bg-start) 30%, var(--bg-end) 100%);   background-attachment: fixed;
    background-repeat: repeat;
    transition: color 0.5s ease;
+}
+
+/* STARFIELD */
+
+#root {
+   isolation: isolate;
+}
+
+.starfield {
+   position: fixed;
+   inset: 0;
+   z-index: -1;
+   overflow: hidden;
+   pointer-events: none;
+   color: var(--muted);
+}
+
+[data-theme="light"] .starfield {
+   opacity: 0.9;
+}
+
+.starfield-particle {
+   position: absolute;
+   opacity: var(--star-opacity);
+   font-family: 'Noto Sans Mono', monospace;
+   font-size: var(--star-size);
+   line-height: 1;
+}
+
+.starfield-dot {
+   width: var(--star-size);
+   height: var(--star-size);
+   border-radius: 50%;
+   background: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+   .starfield-particle {
+      animation: starfield-drift var(--star-duration) ease-in-out var(--star-delay) infinite;
+   }
+
+   @keyframes starfield-drift {
+      0%, 100% {
+         opacity: var(--star-opacity);
+         transform: translate(0, 0);
+      }
+      50% {
+         opacity: calc(0.12 + var(--star-opacity) * 0.65);
+         transform: translate(var(--star-drift-x), var(--star-drift-y));
+      }
+   }
+}
+
+@media (max-width: 768px) {
+   .starfield-particle[data-desktop-only] {
+      display: none;
+   }
 }
 
 /* NAVBAR */
@@ -190,22 +259,6 @@ body {
    display: flex;
    align-items: center;
    justify-content: space-between;
-
-   isolation: isolate; /* Create a new stacking context for the hero section */
-}
-
-#hero::before {
-   content: "";
-   position: absolute;
-   inset: 0;
-   background-image:
-      linear-gradient(var(--text) 1px, transparent 1px),
-      linear-gradient(90deg, var(--text) 1px, transparent 1px);
-   background-size: 40px 40px;
-   opacity: 0.15;
-   mask-image: radial-gradient(ellipse, black 10%, transparent 75%);
-   pointer-events: none;
-   z-index: -1;
 }
 
 #hero-left {
@@ -242,6 +295,11 @@ body {
    font-weight: 700;
 }
 
+#hero-name > span {
+   display: block;
+   letter-spacing: inherit;
+}
+
 #hero-description {
    font-family: 'Noto Sans Mono', sans-serif;
    font-size: 1.375rem;
@@ -251,11 +309,10 @@ body {
 }
 
 #hero-subdescription {
-   font-family: 'DM Sans', sans-serif;
-   font-size: 1.125rem;
+   font-family: 'Noto Sans Mono', sans-serif;
+   font-size: 1.rem;
    color: var(--muted);
    margin: 0;
-   letter-spacing: 0.04em;
    margin-bottom: 1em;
 }
 
@@ -354,7 +411,7 @@ body {
       opacity: 1;
    }
    50% {
-      opacity: 0.5;
+      opacity: 0.6;
    }
 }
 
@@ -383,6 +440,68 @@ body {
     50% {
         transform: translate(-50%, 8px);
     }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+   /* One entrance sequence, starting when the hero and navbar mount. */
+   .navbar,
+   #hero-heading,
+   #hero-name > span,
+   #hero-right,
+   #hero-description,
+   #hero-subdescription,
+   #hero-btns,
+   #hero-socials,
+   .scroll-arrow > svg {
+      animation: var(--entrance-animation, hero-fade-in) 850ms
+                 cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--entrance-delay, 0ms) backwards;
+   }
+
+   #hero-heading,
+   #hero-subdescription,
+   #hero-btns,
+   #hero-socials {
+      --entrance-animation: hero-rise-in;
+   }
+
+   #hero-heading { --entrance-delay: 100ms; }
+
+   #hero-name { overflow: hidden; }
+
+   #hero-name > span {
+      --entrance-animation: hero-name-in;
+      --entrance-delay: 200ms;
+      animation-duration: 900ms;
+   }
+
+   #hero-right,
+   #hero-description { --entrance-delay: 300ms; }
+   #hero-subdescription { --entrance-delay: 400ms; }
+   #hero-btns { --entrance-delay: 500ms; }
+   #hero-socials { --entrance-delay: 600ms; }
+   .scroll-arrow > svg { --entrance-delay: 700ms; }
+
+   @keyframes hero-fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+   }
+
+   @keyframes hero-rise-in {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+   }
+
+   @keyframes hero-name-in {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .star-art,
+   .scroll-arrow {
+      animation: none;
+   }
 }
 
 
@@ -481,55 +600,72 @@ body {
    flex: 1;
 }
 
-.education-text p {
+.education-text {
+   font-family: 'DM Sans', sans-serif;
    line-height: 1.5;
 }
 
+.school-academics {
+   padding-bottom: 1.5em;
+   border-bottom: 1px solid var(--border);
+}
+
 .school-name {
-   color: var(--text) !important;
-   font-family: 'DM Sans', sans-serif;
+   color: var(--text);
    font-weight: 600;
    font-size: 1.5rem;
-   margin: 0;
-   margin-bottom: 0.25em;
+   margin: 0 0 0.25em;
 }
 
 .degree {
    color: var(--text);
-   font-family: 'DM Sans', sans-serif;
+   font-size: 1.125rem;
    font-weight: 500;
    margin: 0;
 }
 
 .minor {
    color: var(--muted);
-   font-family: 'DM Sans', sans-serif;
    font-weight: 500;
    margin: 0;
 }
 
 .expected-grad {
    color: var(--muted);
-   font-family: 'DM Sans', sans-serif;
-   font-weight: 400;
-   margin: 0;
+   font-family: 'Noto Sans Mono', monospace;
+   font-size: 0.875rem;
+   margin: 0 0 0.5rem;
+}
+
+.school-standing {
+   color: var(--muted);
+   margin: 0.5em 0 0;
+}
+
+.school-standing strong {
+   color: var(--text);
+   font-weight: 500;
+}
+
+.school-standing span {
+   margin-right: 0.25em;
 }
 
 .honors, .involvement {
    color: var(--text);
-   font-family: 'DM Sans', sans-serif;
    font-weight: 500;
-   margin: 1em 0 0.5em 0;
    font-size: 1.25rem;
-   margin: 1em 0 0.5em 0;
+   margin: 1em 0 0.5em;
 }
 
 .school-details {
+   display: grid;
+   gap: 0.4em;
+   list-style: none;
    margin: 0;
+   padding: 0;
    color: var(--muted);
-}
-.school-details p {
-   margin: 0;
+   font-family: 'Noto Sans Mono', sans-serif;
 }
 
 /* .school-detail-tags span {
@@ -598,6 +734,7 @@ body {
    padding: 0.6em 1.2em;
    border-radius: 4px;
    transition: transform 0.2s ease-in-out, color 0.2s ease-in-out;
+   letter-spacing: 0.02em;
 }
 
 .skill-tags span,
@@ -820,12 +957,12 @@ body {
    display: block;
    border-top-left-radius: 8px;
    border-top-right-radius: 8px;
-   opacity: 0.4;
+   opacity: 0.7;
    transition: opacity 0.3s ease;
 }
 
 .project-card:hover .project-image {
-   opacity: 0.85;
+   opacity: 1;
 }
 
 .project-card h3 {
@@ -916,7 +1053,7 @@ body {
 
    background: linear-gradient(
       to top,
-      rgba(0, 0, 0, 0.75),
+      rgba(0, 0, 0, 0.85),
       transparent
    );
 
@@ -931,7 +1068,7 @@ body {
 .design-overlay p {
    font-family: "Noto Sans Mono", monospace;
    font-size: 0.75rem;
-   color: #cbd5e1;
+   color: var(--text);
    margin: 0;
 }
 

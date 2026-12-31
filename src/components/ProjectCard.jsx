@@ -1,6 +1,6 @@
 export default function ProjectCard(props) {
     return (
-        <div className={`project-card ${props.featured ? 'featured' : ''}`}>
+        <div className={`project-card ${props.featured ? 'featured' : ''}`} data-reveal="projects">
             <img
                 className="project-image"
                 src={props.image}

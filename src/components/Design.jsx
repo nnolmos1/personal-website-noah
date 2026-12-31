@@ -32,16 +32,16 @@ export default function Design() {
     return (
         <section id="design" className="design">
 
-            <h2 className="section-heading">
+            <h2 className="section-heading" data-reveal="">
                 <span className="section-number">04 / </span>
-                Design
+                Design Archive
             </h2>
 
-            <p className="section-subheading">
+            <p className="section-subheading" data-reveal="">
                 A collection of design works across typography, photography, graphic design, and more.
             </p>
 
-            <div className="heading-divider">
+            <div className="heading-divider" data-reveal="">
                 <span className="divider-line"></span>
             </div>
 
@@ -49,7 +49,7 @@ export default function Design() {
 
                 <div className="design-column">
                     <DesignCard
-                        description="DES208 / typography poster studies"
+                        description="DES208 / lollapalooza typography poster studies"
                         images={typography}
                         ratio="10 / 16"
                     />
@@ -69,7 +69,7 @@ export default function Design() {
                     />
 
                     <DesignCard
-                        description="DES255 / interactive logo study"
+                        description="DES255 / interactive logo study via p5.js"
                         embed="https://editor.p5js.org/nolmo/embed/cA1mPLcY2"
                         ratio="1 / 1"
                     />
@@ -77,7 +77,7 @@ export default function Design() {
 
                 <div className="design-column">
                     <DesignCard
-                        description="DES255 / game of life poster series"
+                        description="DES255 / game of life poster series via various printing methods"
                         images={gameoflife}
                         ratio="10 / 16"
                     />
