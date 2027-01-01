@@ -1,6 +1,6 @@
 const particleGroups = [
     { symbols: [""], count: 43, mobileCount: 18 },
-    { symbols: ["0", "+", ";", "×", "0", "1", "+", "×"], count: 22, mobileCount: 9 },
+    { symbols: ["+", ";", "×", "•"], count: 22, mobileCount: 9 },
     { symbols: ["✦", "✧"], count: 7, mobileCount: 3 },
 ];
 

@@ -117,7 +117,7 @@ body {
    z-index: -1;
    overflow: hidden;
    pointer-events: none;
-   color: var(--muted);
+   color: var(--text);
 }
 
 [data-theme="light"] .starfield {
@@ -239,42 +239,126 @@ body {
 /* THEME TOGGLE */
 
 .theme-toggle {
+   --toggle-track: color-mix(in srgb, var(--navbar), var(--navbar) 12%);
+   --toggle-thumb: color-mix(in srgb, var(--text), var(--muted) 16%);
+   --toggle-icon: color-mix(in srgb, var(--bg-start), var(--muted) 24%);
+
+   position: relative;
+   width: 72px;
+   height: 28px;
    background: transparent;
    border: none;
-   color: var(--text);
    cursor: pointer;
    padding: 0;
-   display: flex;
-   align-items: center;
    justify-self: end;
+   touch-action: manipulation;
+}
+
+/* Extend the hit area to 44px high without changing the navbar height. */
+.theme-toggle::before {
+   content: "";
+   position: absolute;
+   inset: -8px 0;
+}
+
+.theme-toggle.light {
+   --toggle-track: color-mix(in srgb, var(--bg-end), var(--bg-start) 20%);
+   --toggle-thumb: color-mix(in srgb, var(--bg-start), var(--bg-end) 10%);
+   --toggle-icon: var(--muted);
+}
+
+.theme-toggle-track {
+   position: absolute;
+   inset: -2px 0;
+   overflow: hidden;
+   border: 1px solid color-mix(in srgb, var(--muted) 58%, transparent);
+   border-radius: 999px;
+   background-color: var(--toggle-track);
+   color: var(--muted);
+   pointer-events: none;
+   transition: background-color 400ms ease-in-out, border-color 400ms ease-in-out, color 400ms ease-in-out;
+}
+
+.theme-toggle:focus-visible {
+   outline: 2px solid var(--muted);
+   outline-offset: 5px;
+   border-radius: 999px;
+}
+
+@media (hover: hover) {
+   .theme-toggle:hover .theme-toggle-track {
+      border-color: var(--muted);
+   }
+}
+
+.theme-toggle-stars {
+   position: absolute;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+}
+
+.theme-toggle-stars use {
+   opacity: 0;
+   transition: opacity 400ms ease-in-out;
+}
+
+.theme-toggle.dark .theme-toggle-stars-dark,
+.theme-toggle.light .theme-toggle-stars-light {
+   opacity: 0.88;
+}
+
+.theme-toggle-thumb {
+   position: absolute;
+   top: 3px;
+   left: 3px;
+   display: grid;
+   place-items: center;
+   width: 24px;
+   height: 24px;
+   border-radius: 50%;
+   background-color: var(--toggle-thumb);
+   color: var(--toggle-icon);
+   transition: transform 400ms ease-in-out, background-color 400ms ease-in-out, color 400ms ease-in-out;
+}
+
+.theme-toggle.dark .theme-toggle-thumb {
+   transform: translateX(40px);
 }
 
 .sun-core,
 .sun-rays {
    transform-origin: 24px 24px;
-   transition: transform 0.5s ease, opacity 0.3s ease;
+   transition: transform 400ms ease-in-out, opacity 400ms ease-in-out;
 }
 
 .moon-cutout {
    transform: translate(22px, -22px);
-   transition: transform 0.5s ease;
+   transition: transform 400ms ease-in-out;
 }
 
-.theme-toggle.light .sun-core {
+.theme-toggle.dark .sun-core {
    transform: scale(1.45);
 }
 
-.theme-toggle.light .moon-cutout {
+.theme-toggle.dark .moon-cutout {
    transform: translate(0, 0);
 }
 
-.theme-toggle.light .sun-rays {
+.theme-toggle.dark .sun-rays {
    transform: rotate(60deg) scale(0.5);
    opacity: 0;
 }
 
-.theme-toggle:hover {
-   color: var(--muted);
+@media (prefers-reduced-motion: reduce) {
+   .theme-toggle-track,
+   .theme-toggle-stars use,
+   .theme-toggle-thumb,
+   .sun-core,
+   .sun-rays,
+   .moon-cutout {
+      transition: none;
+   }
 }
 
 /*HERO SECTION*/ 
@@ -309,7 +393,7 @@ body {
 
 #hero-heading {
    font-family: 'DM Sans', sans-serif;
-   font-size: 2rem;
+   font-size: 1.5rem;
    color: var(--text);
    margin: 0;
    letter-spacing: 0.1em;
@@ -676,6 +760,8 @@ body {
 .school-standing {
    color: var(--muted);
    margin: 0.5em 0 0;
+      font-family: 'Noto Sans Mono', sans-serif;
+
 }
 
 .school-standing strong {
@@ -767,7 +853,7 @@ body {
    font-family: 'Noto Sans Mono', monospace;
    color: var(--muted);
    border: 1.75px solid var(--border);
-   padding: 0.6em 1.2em;
+   padding: 0.4em 1.2em;
    border-radius: 4px;
    transition: transform 0.2s ease-in-out, color 0.2s ease-in-out;
    letter-spacing: 0.02em;
