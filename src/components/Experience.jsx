@@ -4,7 +4,7 @@ export default function Experience() {
     return (
         <section id="experience" className="experience">
             <h2 className="section-heading" data-reveal=""> <span className="section-number">02 / </span> Experience </h2>
-            <p className="section-subheading" data-reveal=""> My journey as a student, so far. </p>
+            <p className="section-subheading" data-reveal=""> My journey as a student, so far </p>
 
         <div className="experience-content">
             <div className="experience-item" data-reveal="experience"> {/* Exp 1 */}

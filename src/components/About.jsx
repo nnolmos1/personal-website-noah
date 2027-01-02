@@ -1,3 +1,4 @@
+import profilePic from "../images/suit_photo.png";
 
 export default function About() {
     return (
@@ -13,14 +14,14 @@ export default function About() {
             </div>
 
             <div className="about-photo" data-reveal="about">
-                <img src="./src/images/suit_photo.png" alt="Noah Olmos" />
+                <img src={profilePic} alt="Noah Olmos" />
             </div>
         </div>
         {/* <div className="heading-line"></div> */}
         <div className="about-details">
             <div className="education" data-reveal="">
                 <div className="subsection-heading">
-                    <h3> EDUCATION_</h3>
+                    <h3> EDUCATION</h3>
                 </div>
 
                 <div className="education-content">
@@ -30,7 +31,7 @@ export default function About() {
                             <p className="degree">B.S. in Computer Science + Design</p>
                             <p className="minor">Minor in Business Analytics</p>
                             <p className="school-standing">
-                                <span aria-hidden="true"></span> <strong>4.0 GPA</strong> &middot; Honors College &middot; 2025 &ndash; 2029
+                                <span aria-hidden="true"></span> <strong>4.0 GPA</strong> &bull; Honors College &bull; 2025&ndash;2029
                             </p>
                         </div>
 
@@ -54,7 +55,7 @@ export default function About() {
             <div className="skills-section">
 
                 <div className="subsection-heading" data-reveal="">
-                    <h3>SKILLS / TOOLS_</h3>
+                    <h3>SKILLS / TOOLS</h3>
                 </div>
 
                 <div className="skills-grid">
@@ -100,7 +101,7 @@ export default function About() {
                             <span>Advanced React</span>
                             <span>p5.js</span>
                             <span>Typography</span>
-                            <span>AI Tools</span>
+                            <span>Codex / AI Tools</span>
                         </div>
                     </div>
                 </div>

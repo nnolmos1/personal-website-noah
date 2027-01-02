@@ -38,7 +38,7 @@ export default function Design() {
             </h2>
 
             <p className="section-subheading" data-reveal="">
-                A collection of design works across typography, photography, graphic design, and more.
+                More of my design works across typography, photography, and visual design
             </p>
 
             <div className="heading-divider" data-reveal="">

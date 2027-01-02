@@ -8,7 +8,7 @@ export default function Projects() {
         <section id="projects" className="projects">
             <h2 className="section-heading" data-reveal=""> <span className="section-number">03 / </span> Projects </h2>
 
-            <p className="section-subheading" data-reveal=""> A mix of highlighted experiences, coursework, and personal projects I have worked on.</p>
+            <p className="section-subheading" data-reveal=""> A mix of experiences, clubwork, and personal projects I have worked on (in progress)</p>
 
             <div className="heading-divider" data-reveal="">
                 <span className="divider-line"></span>
@@ -50,9 +50,9 @@ export default function Projects() {
 
                 <ProjectCard
                     title="Personal Website"
-                    description="Designed my own website in Figma and built it from scratch using HTML, CSS, JavaScript, and React. More updates to come!!"
+                    description="Designed my own website in Figma and built it from scratch using HTML, CSS, JavaScript, and React. More updates to come soon.."
                     image={noImg}
-                    tags={["Figma", "React", "Web Design", "Frontend Development"]}
+                    tags={["Figma", "React", "HTML", "CSS", "JavaScript"]}
                     link="#"
                 />
 
